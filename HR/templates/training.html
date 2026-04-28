@@ -1,0 +1,1327 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+TRAINING REQUEST
+{% endblock %}
+{% block head %}
+
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 35rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Training Requests
+                        <span>
+                            <button type="submit" class="button-87" data-bs-toggle="modal"
+                                data-bs-target="#raise_training" style="float: right;"> <i
+                                    class="las la-plus text-white"></i> New Training Request
+                            </button>
+                        </span>
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link" data-bs-toggle="tab">Open
+                                    <span class="ml-1  badge rounded-pill olive_icon open_count">
+                                        {{0}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#pending" class="nav-link" data-bs-toggle="tab">Pending Approval
+                                    <span class="ml-1  badge rounded-pill olive_icon pending_count">
+                                        {{0}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#profile" class="nav-link active" data-bs-toggle="tab">Approved
+                                    <span class="ml-1 badge rounded-pill olive_icon approved_count">
+                                        {{0}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade" id="home">
+                                <div class="card-body">
+                                    <table id="open_table"
+                                        class="table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Request No.</th>
+                                                <th>Request Date</th>
+                                                <th>Adhoc</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>No. Of Days</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade show active" id="profile">
+                                <div class="card-body">
+                                    <table id="approved_table"
+                                        class="table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Request No.</th>
+                                                <th>Request Date</th>
+                                                <th>Adhoc</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>No. Of Days</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pending">
+                                <div class="card-body">
+                                    <table id="pending_table"
+                                        class="table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Request No.</th>
+                                                <th>Request Date</th>
+                                                <th>Adhoc</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>No. Of Days</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                                <td> </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="raise_training" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel"><i class="las la-pen-nib"></i> New Training Request
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" id="training_close-modal"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div style="overflow: auto">
+                    <div class="s-stepper">
+                        <div data-target="#stage1" id="stage-1-step" class="s-step active">
+                            <span class="s-step-counter"></span>
+                            <small>Training Header</small>
+                        </div>
+                        <div data-target="#stage2" id="stage-2-step" class="s-step">
+                            <span class="s-step-counter"></span>
+                            <small>Attachments & Lines</small>
+                        </div>
+                        <div data-target="#stage3" id="stage-3-step" class="s-step">
+                            <span class="s-step-counter"></span>
+                            <small>Submit</small>
+                        </div>
+                        <div data-target="#stage4" id="stage-4-step" class="s-step">
+                            <span class="s-step-counter"></span>
+                            <small>Done</small>
+                        </div>
+                    </div>
+                    <div class="s-stepper-content">
+                        <div id="stage1" class="s-stepper-stage active">
+                            <div class="money-spinner mx-auto text-center" id="training-spinner" style="display: none">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                                    alt="Loading Gif" style="height: 200px;" class="img-fluid">
+                            </div>
+                            <form class="w-100" id="trainingForm" method="post" novalidate>
+                                {% csrf_token %}
+                                <div class="mb-2">
+                                    <input type="hidden" name="requestNo" id="requestNo" value="">
+                                    <input type="hidden" name="myAction" id="myAction" value="insert">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label for="isAdhoc" class="form-label">Adhoc <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select" id="isAdhocT" name="isAdhoc" required>
+                                                <option selected disabled value="0">--Select--</option>
+                                                <option value="True">Yes</option>
+                                                <option value="False">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row my-2" id="trainingNeedRow" style="display: none;">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Training Need</label>
+                                            <select class="form-select" id="trainingNeed" name="trainingNeed" disabled>
+                                                <option selected disabled value="0">--Select Training Need-- </option>
+                                                {% for res in train %}
+                                                <option value="{{res.Code}}">{{res.Description}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="d-grid gap-2 d-lg-block">
+                                        <button type="submit" class="button-88 my-3 leave_submit">save
+                                            <i class="las la-arrow-right submit-icon"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="stage2" class="s-stepper-stage">
+                            <div class="money-spinner mx-auto text-center" id="attachment-spinner"
+                                style="display: none">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                                    alt="Loading Gif" style="height: 200px;" class="img-fluid">
+                            </div>
+                            <div id="trainingLinesRow" style="display:none">
+                                <form id="trainingLinesForm" method="post" class="my-3" novalidate>
+                                    {% csrf_token %}
+                                    <input type="hidden" name="myAction" id="lineAction" value="insert">
+                                    <input type="hidden" name="no" id="no" value=" ">
+                                    <div class="row gx-1">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Training Course <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="trainingName"
+                                                id="trainingName" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="" class="form-label">Field of Training <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="trainingArea"
+                                                id="trainingArea" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Training Type <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select" name="trainType" id="trainType" required>
+                                                <option selected disabled value="">Select </option>
+                                                <option value="1">Physical</option>
+                                                <option value="2">Online</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row my-3" id="travelTypeRow" style="display: none;">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Travel Type</label>
+                                            <select class="form-select" name="travelType" id="travelType" disabled>
+                                                <option selected disabled value="0">--Select--</option>
+                                                <option value="1">Local</option>
+                                                <option value="2">Foreign</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" id="LocaldestinationsRow" style="display: none">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Destination</label>
+                                            <select class="form-select" name="destination" id="destination" disabled>
+                                                <option class="after" selected disabled value="0">
+                                                    --Select--
+                                                </option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row my-3 OtherDestinationRow" style="display:none">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Other Destination</label>
+                                            <input type="text" class="form-control" name="OtherDestinationName"
+                                                id="OtherDestinationName" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="row my-3" id="venueRow" style="display: none">
+                                        <div class="col-md-12">
+                                            <label for="" class="form-label">Venue</label>
+                                            <input type="text" class="form-control" name="venue" id="venue" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="row my-3 gx-1">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label for="" class="form-label">Start Date <span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <input type="date" class="form-control" id="startDate"
+                                                        name="startDate" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label for="" class="form-label">End Date<span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <input type="date" class="form-control" id="endDate" name="endDate"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row gx-1 my-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Sponsor Type <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select" name="sponsor" id="sponsor" required>
+                                                <option selected disabled value="0">Select </option>
+                                                <option value="1">Self Sponsored</option>
+                                                <option value="2">Organization Sponsored</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="" class="form-label">Provider <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="provider" id="provider"
+                                                required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="" class="form-label">Training Cost <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="trainingCost"
+                                                id="trainingCost" placeholder="0.00" value="0.00">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label for="" class="form-label">Training Objectives <span
+                                                    class="text-danger">*</span></label>
+                                            <textarea class="form-control" name="trainingObjectives"
+                                                id="trainingObjectives" rows="3" required></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between my-3">
+                                        <button type="submit" class="btn btn-primary my-2">Submit <i
+                                                class="las la-arrow-right submit-icon"></i></button>
+                                        <button type="button" id="viewLines" class="button-87 my-2"><i
+                                                class="las la-angle-double-down mx-2"></i> Toggle Lines <span
+                                                class="ml-1 badge rounded-pill olive_icon lines_count">{{0}}</span></button>
+                                    </div>
+
+                                </form>
+                                <div id="lines_tableRow" style="display:none">
+                                    <table id="lines_table"
+                                        class="table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%;">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Training Name</th>
+                                                <th>Training Area</th>
+                                                <th>Training Objectives</th>
+                                                <th>Location</th>
+                                                <th>Venue</th>
+                                                <th>Provider</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row w-100 my-3">
+                                <div class="col-md-12">
+                                    <form class="w-100" method="post" id="attachment_form"
+                                        enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="my-3">
+                                            <label class="form-label">Upload Attachments <span
+                                                    class="trainingId text-small text-success"></span></label>
+                                            <input class="form-control" name="attachments" id="attachments" type="file"
+                                                multiple>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <button type="submit" class="btn button-88 my-3 flex-grow-1">Upload</button>
+                                        </div>
+
+                                    </form>
+                                    <button id="prev-btn" class="btn btn-secondary ml-2" type="button">Prev <i
+                                            class="las la-angle-double-left"></i></button>
+                                    <button id="next-btn" class="btn btn-success">Next
+                                        <i class="las la-angle-double-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="row my-3" id="leave_attachments_row" style="display:none">
+                                <div class="col-md-12">
+                                    <h5 class="mx-2">
+                                        Attached Files <i class="las la-folder-open text-success"></i>
+                                    </h5>
+                                    <div class="row m-2" id="attachments-container">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="stage3" class="s-stepper-stage">
+                            <div class="money-spinner mx-auto text-center" id="approve-spinner" style="display: none">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                                    alt="Loading Gif" style="height: 200px;" class="img-fluid">
+                            </div>
+                            <div class="text-center mx-auto mt-3" id="cancelAnimation" style="display:none">
+                                <img src="{% static 'icons/check-mark.png' %}" height="100" width="100" class=img-fluid
+                                    alt="" srcset="">
+                                <h5 class="my-3 text-success">Approval Request Canceled</h5>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <form method="POST" class="myForm" id="approvalForm">
+                                    {% csrf_token %}
+                                    <button class="btn btn-info" type="submit">Send <Span class="trainingId"></Span> For
+                                        Approval</button>
+                                    <button id="prev3-btn" class="btn btn-secondary" type="button"><i
+                                            class="las la-angle-double-left"></i>
+                                        Prev</button>
+                                </form>
+
+                            </div>
+                        </div>
+                        <div id="stage4" class="s-stepper-stage">
+                            <div class="text-center mx-auto mt-3" id="approvalAnimation" style="display:none">
+                                <img src="{% static 'icons/check-mark.png' %}" height="100" width="100" class=img-fluid
+                                    alt="" srcset="">
+                                <h5 class="my-3 text-success">Approval Request Sent</h5>
+                            </div>
+                            <div class="card p-2">
+                                <h5 class="my-2">Leave Approvers <span
+                                        class="trainingId text-small text-success"></span>
+                                </h5>
+                                <table id="approvers_table"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr id="tops">
+                                            <th id="long">Entry No.</th>
+                                            <th>Name</th>
+                                            <th>Sequence</th>
+                                            <th>Status</th>
+                                            <th>Modified By</th>
+                                            <th>Modified Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-grid gap-2 my-2">
+                                <form method="POST" class="myForm" id="CancelApprovalForm">
+                                    {% csrf_token %}
+                                    <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                                    <a href="" id="detailsBtn" type="button" class="btn btn-warning"><i
+                                            class="las la-angle-double-left"></i>
+                                        View Leave Details</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    $(document).ready(function () {
+        $('#training_close-modal').on('click', function () {
+            // Reload the page
+            location.reload();
+        });
+        Training_Data();
+        var trainingCode = '0';
+        Adhoc = 'False';
+
+        const $trainingForm = $('#trainingForm');
+        const $trainingLinesForm = $('#trainingLinesForm');
+        const $trainingLinesRow = $('#trainingLinesRow');
+        const $attachmentForm = $('#attachment_form');
+        const $approvalForm = $('#approvalForm');
+        const $CancelApprovalForm = $('#CancelApprovalForm');
+        const $travelType = $('#travelType');
+
+        $('#isAdhocT').on('change', function () {
+            if ($(this).val() === 'True') {
+                Adhoc = 'True';
+            } else {
+                Adhoc = 'False';
+            }
+        });
+        $('#viewLines').click(() => {
+            $('#lines_tableRow').toggle(500);
+        });
+        $travelType.on('change', (e) => {
+            e.preventDefault();
+            var travelType = $(this).val();
+            if (travelType != null) {
+                $("#trainingLinesForm select[name='destination']").find('.after').nextAll().remove();
+                $.ajax({
+                    type: 'get',
+                    url: '/selfservice/Destinations/',
+                    dataType: 'json',
+                    data: {
+                        travelType: travelType
+                    },
+                    success: function (response) {
+                        $('#LocaldestinationsRow').show(1000);
+                        $('#destination').prop('disabled', false);
+                        let options = '';
+                        for (var i = 0; i < response.length; i++) {
+                            options += '<option value=' + response[i].Destination_Code +
+                                '>' + response[i].Destination_Code + '</option>';
+                        }
+                        if (options === '') {
+                            options =
+                                '<option value="" disabled>No destinations available</option>';
+                        }
+                        $("#trainingLinesForm select[name='destination']").find('.after')
+                            .after(options);
+
+                    },
+                    error: function (response) {
+                        $('#destination').prop('disabled', true);
+                        $('#LocaldestinationsRow').hide(1000);
+
+                        console.log('Something went wrong');
+                    }
+                });
+            } else {
+                $("#trainingLinesForm select[name='destination']").find('.after').nextAll().remove();
+            }
+        });
+
+        $trainingForm.on('submit', (e) => {
+            e.preventDefault();
+
+            if ($('#isAdhocT').val() === '') {
+                alert('Please fill in all required fields.');
+                return false;
+            }
+
+            $trainingForm.hide();
+            $('#training-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: '/selfservice/training',
+                data: {
+                    requestNo: $('#requestNo').val(),
+                    isAdhoc: Adhoc,
+                    trainingNeed: $('#trainingNeed').val(),
+                    myAction: $('#myAction').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (response) {
+                    $('#isAdhocT, #trainingNeed').val('');
+                    $('#training-spinner').hide();
+                    $trainingForm.show(200);
+                    if (response['response']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: 'Training' + " " + response['response'] +
+                                " " +
+                                "created successfully",
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                        trainingCode = response['response'];
+                        console.log("New Training ID:", trainingCode);
+                        Training_Data();
+                        hideStage(1);
+                        showStage(2);
+                        $('.trainingId').empty().append(trainingCode);
+                        if (Adhoc === 'True') {
+                            $trainingLinesRow.show(500);
+                        } else {
+                            $trainingLinesRow.hide();
+                        }
+                    } else if (response['error']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: response['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#training-spinner').hide();
+                    $trainingForm.show(200);
+                }
+            });
+        });
+
+        $trainingLinesForm.on('submit', (e) => {
+            e.preventDefault();
+
+            if ($('#trainingName').val() === '' || $('#trainingArea').val() === '' || $(
+                    '#trainingObjectives')
+                .val() === '' || $('#provider').val() === '' || $('#startDate').val() === '' ||
+                $('#sponsor').val() === '' ||
+                $(
+                    '#endDate')
+                .val() === '') {
+                alert('Please fill in all required fields.');
+                return false;
+            }
+            $trainingLinesForm.hide();
+            $('#attachment-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: "/selfservice/TrainingLines/" + trainingCode + "/",
+                data: {
+                    no: $('#no').val(),
+                    trainingName: $('#trainingName').val(),
+                    trainingArea: $('#trainingArea').val(),
+                    trainingObjectives: $('#trainingObjectives').val(),
+                    venue: $('#venue').val(),
+                    provider: $('#provider').val(),
+                    myAction: $('#lineAction').val(),
+                    startDate: $('#startDate').val(),
+                    endDate: $('#endDate').val(),
+                    destination: $('#destination').val(),
+                    OtherDestinationName: $('#OtherDestinationName').val(),
+                    trainingCost: $('#trainingCost').val(),
+                    sponsor: $('#sponsor').val(),
+                    trainType: $('#trainType').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (response) {
+                    console.log(response)
+                    $('#trainingName').val('');
+                    $('#trainingArea, #trainingObjectives').val('');
+                    $('#venue, #provider').val('');
+                    $('#startDate').val('');
+                    $('#endDate, #destination').val('');
+                    $('#OtherDestinationName, #trainingCost').val('');
+                    $('#sponsor, #travelType, #trainType').val('');
+                    $('#attachment-spinner').hide();
+                    Training_Lines_Data(trainingCode);
+                    $trainingLinesForm.show(200);
+                    if (response['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: response['message'],
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: response['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#attachment-spinner').hide();
+                    $trainingLinesForm.show(200);
+                }
+            });
+        });
+
+        $attachmentForm.on("submit", (e) => {
+            e.preventDefault();
+
+            $('#attachment-spinner').show();
+            $trainingLinesForm.hide();
+
+            var formData = new FormData($attachmentForm[0]);
+
+            let attachments = $('#attachments')[0];
+            for (let i = 0; i < attachments.files.length; i++) {
+                formData.append('attachment', attachments.files[i]);
+            }
+            formData.append('tableID', 52177501);
+
+            $.ajax({
+                url: "/selfservice/Attachments/" + trainingCode + "/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val()
+                },
+                success: function (data) {
+                    Load_Attachments(trainingCode);
+                    $('#attachments').val('');
+                    $('#attachment-spinner').hide();
+                    $trainingLinesForm.show();
+                    $('#leave_attachments_row').show(1000);
+                    console.log("Training ID:", trainingCode)
+
+                    if (data['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: "Uploaded successfully",
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                        $('#attachment-spinner').hide();
+                        $trainingLinesForm.show();
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: "Upload failed: " + data,
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                        $('#attachment-spinner').hide();
+                        $trainingLinesForm.show();
+                    }
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    console.log(xhr.responseText);
+                    $('#attachment-spinner').hide();
+                    $trainingLinesForm.show();
+                }
+            });
+        });
+
+        $('#prev-btn').click(function () {
+            hideStage(2);
+            showStage(1);
+        });
+
+        $('#next-btn').click(function () {
+            hideStage(2);
+            showStage(3);
+            $('.leaveId').empty().append(trainingCode);
+        });
+
+        $approvalForm.on('submit', (e) => {
+            e.preventDefault();
+            $('#approvalForm').hide();
+            $('#approve-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: "/selfservice/TrainingApprovalRequest/",
+                data: {
+                    trainingNo: trainingCode,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (data) {
+                    $('#approve-spinner').hide();
+                    $('#approvalForm').show(200);
+                    ApproversData(trainingCode);
+                    var detailsUrl = '/selfservice/training/detail/' + trainingCode;
+                    $('#detailsBtn').attr('href', detailsUrl);
+                    if (data['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: data['message'],
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                        hideStage(3);
+                        showStage(4);
+                        $('.leaveId').empty().append(trainingCode);
+                        $('#approvalAnimation')
+                            .fadeIn(1000, function () {
+                                $(this).animate({
+                                    top: '50%'
+                                }, 500);
+                            })
+                            .delay(5000)
+                            .fadeOut(1000, function () {
+                                $(this).animate({
+                                    top: '-50%'
+                                }, 500);
+                            });
+
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: data['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#approve-spinner').hide();
+                    $('#approvalForm').show(200);
+                }
+            });
+        });
+
+        $('#prev3-btn').click(function () {
+            hideStage(3);
+            showStage(2);
+        });
+        $CancelApprovalForm.on('submit', (e) => {
+            e.preventDefault();
+            $.ajax({
+                type: 'POST',
+                url: "/selfservice/CancelTrainingApproval/",
+                data: {
+                    trainingNo: trainingCode,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (data) {
+                    if (data['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: data['message'],
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                        hideStage(4);
+                        showStage(3);
+                        $('#cancelAnimation')
+                            .fadeIn(1000, function () {
+                                $(this).animate({
+                                    top: '50%'
+                                }, 500);
+                            })
+                            .delay(5000)
+                            .fadeOut(1000, function () {
+                                $(this).animate({
+                                    top: '-50%'
+                                }, 500);
+                            });
+                        $('.trainingId').empty().append(trainingCode);
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: data['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+            });
+        });
+
+
+        function Training_Data() {
+            $.ajax({
+                url: '/selfservice/Training_Data',
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var openTableBody = $('#open_table tbody');
+                    var pendingTableBody = $('#pending_table tbody');
+                    var approvedTableBody = $('#approved_table tbody');
+                    openTableBody.empty();
+                    pendingTableBody.empty();
+                    approvedTableBody.empty();
+
+                    for (var i = 0; i < data.length; i++) {
+                        var Request_No_ = data[i].Request_No_;
+                        var Request_Date = data[i].Request_Date;
+                        var Adhoc = data[i].Adhoc;
+                        var Planned_Start_Date = data[i].Planned_Start_Date;
+                        var Planned_End_Date = data[i].Planned_End_Date;
+                        var No__Of_Days = data[i].No__Of_Days;
+                        var Rejected_By_Approver = data[i].Rejected_By_Approver;
+                        var Status = data[i].Status;
+
+                        var row = $('<tr>');
+                        row.append($('<td>').text(Request_No_));
+                        row.append($('<td>').text(moment(Request_Date, "YYYY-MM-DD").format(
+                            'Do MMM YYYY')));
+                        row.append($('<td>').text(Adhoc ? 'Yes' : 'No'));
+                        if (Adhoc) {
+                            row.append($('<td>').text('adhoc'));
+                            row.append($('<td>').text('adhoc'));
+                            row.append($('<td>').text('adhoc'));
+                        } else {
+                            row.append($('<td>').text(moment(Planned_Start_Date, "YYYY-MM-DD")
+                                .format('Do MMM YYYY')));
+                            row.append($('<td>').text(moment(Planned_End_Date, "YYYY-MM-DD").format(
+                                'Do MMM YYYY')));
+                            row.append($('<td>').text(No__Of_Days));
+                        }
+
+
+                        // add class 'rejected' if the application was rejected by the approver
+                        if (Status === 'Open' && Rejected_By_Approver) {
+                            row.addClass('rejected');
+                        }
+
+                        // create a link button
+                        var viewBtn = $('<a>').attr({
+                            href: "/selfservice/training/detail/" + Request_No_,
+                            class: "btn btn-success btn-icon-text",
+                            type: "button",
+                            "data-toggle": "tooltip",
+                            "data-placement": "top",
+                            title: "Click to View"
+                        }).text("View");
+
+                        // add the font awesome icon to the button
+                        var icon = $('<i>').addClass('far fa-eye');
+                        viewBtn.append(icon);
+
+                        // append the link button to the last <td> element
+                        row.append($('<td>').append(viewBtn));
+
+                        // add the row to the appropriate table based on its status
+                        if (Status === 'Open') {
+                            openTableBody.append(row);
+                        } else if (Status === 'Pending Approval') {
+                            pendingTableBody.append(row);
+                        } else if (Status === 'Released') {
+                            approvedTableBody.append(row);
+                        }
+                    }
+                    // set the background color of rejected rows in the open leave table
+                    $('#open_table tbody tr.rejected').css('background-color', '#566573');
+
+                    // initialize DataTables for each table
+                    if (!$.fn.DataTable.isDataTable('#open_table')) {
+                        $('#open_table').DataTable({
+                            "pageLength": 5,
+                            "order": [
+                                [0, "desc"]
+                            ]
+                        });
+                    }
+                    if (!$.fn.DataTable.isDataTable('#pending_table')) {
+                        $('#pending_table').DataTable({
+                            "pageLength": 5,
+                            "order": [
+                                [0, "desc"]
+                            ]
+                        });
+                    }
+                    if (!$.fn.DataTable.isDataTable('#approved_table')) {
+                        $('#approved_table').DataTable({
+                            "pageLength": 5,
+                            "order": [
+                                [0, "desc"]
+                            ]
+                        });
+                    }
+
+                    // update the table counts using DataTables API
+                    $('.open_count').empty().append($('#open_table').DataTable().page
+                        .info().recordsDisplay);
+                    $('.pending_count').empty().append($('#pending_table').DataTable()
+                        .page.info().recordsDisplay);
+                    $('.approved_count').empty().append($('#approved_table').DataTable()
+                        .page.info().recordsDisplay);
+
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        function Training_Lines_Data(pk) {
+            $.ajax({
+                url: "/selfservice/TrainingLines/" + pk + "/",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var linesTableBody = $('#lines_table tbody');
+                    linesTableBody.empty();
+                    for (var i = 0; i < data.length; i++) {
+                        var Training_Name = data[i].Training_Name;
+                        var Training_area = data[i].Training_area;
+                        var Training_Objectives = data[i].Training_Objectives;
+                        var Location = data[i].Location;
+                        var Venue = data[i].Venue;
+                        var Provider = data[i].Provider;
+                        var Source_Document_No = data[i].Source_Document_No;
+                        var needNo = data[i].No;
+
+                        var row = $('<tr>');
+                        row.append($('<td>').text(Training_Name));
+                        row.append($('<td>').text(Training_area));
+                        row.append($('<td>').text(Training_Objectives));
+                        row.append($('<td>').text(Location));
+                        row.append($('<td>').text(Venue));
+                        row.append($('<td>').text(Provider));
+                        var deleteBtn = $('<button>').addClass('btn btn-danger').attr({
+                            'data-toggle': 'tooltip',
+                            'data-placement': 'top',
+                            'title': 'Delete'
+                        }).html('<i class="fas fa-trash-alt"></i>');
+
+                        var csrf_token = $('input[name="csrfmiddlewaretoken"]').val();
+
+                        var deleteForm = $('<form>').attr('method', 'post').css('display',
+                            'inline-block');
+                        deleteForm.append($('<input>').attr({
+                            'type': 'hidden',
+                            'name': 'csrfmiddlewaretoken',
+                            'value': csrf_token
+                        }));
+                        deleteForm.append($('<input>').attr({
+                            'type': 'hidden',
+                            'name': 'needNo',
+                            'value': needNo
+                        }));
+                        deleteForm.append(deleteBtn);
+                        row.append($('<td>').append(deleteForm));
+                        deleteBtn.click(function (e) {
+                            e.preventDefault();
+                            $trainingLinesForm.hide();
+                            $('#attachment-spinner').show();
+                            $.ajax({
+                                url: "/selfservice/RemoveTrainingLine/" + pk + "/",
+                                type: 'POST',
+                                dataType: 'json',
+                                data: {
+                                    needNo: needNo,
+                                    csrfmiddlewaretoken: $(
+                                        'input[name=csrfmiddlewaretoken]').val()
+                                },
+                                success: function (data) {
+                                    $('#attachment-spinner').hide();
+                                    $trainingLinesForm.show(200);
+                                    if (data['success'] == true) {
+                                        iziToast.show({
+                                            theme: 'dark',
+                                            backgroundColor: '#239B56',
+                                            icon: 'las la-check-circle',
+                                            title: 'Yeah',
+                                            message: data['message'],
+                                            position: 'topRight',
+                                            progressBarColor: '#F4F6F7',
+                                        });
+                                        Training_Lines_Data(pk);
+                                    } else {
+                                        iziToast.show({
+                                            theme: 'dark',
+                                            icon: 'las la-exclamation',
+                                            title: 'Error',
+                                            message: data['error'],
+                                            position: 'topRight',
+                                            progressBarColor: '#ff0800',
+                                        });
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#attachment-spinner').hide();
+                                    $trainingLinesForm.show(200);
+                                    console.log('Error:', error);
+                                }
+                            });
+                        });
+                        linesTableBody.append(row); // append the row to the table
+                        $('.lines_count').empty().append($('#lines_table').DataTable().page.info()
+                            .recordsDisplay);
+                    }
+                    // initialize DataTables for each table
+                    if (!$.fn.DataTable.isDataTable('#lines_table')) {
+                        $('#lines_table').DataTable({
+                            "pageLength": 5,
+                            "order": [
+                                [0, "desc"]
+                            ]
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        function hideStage(stage) {
+            $('#stage' + stage).removeClass('active');
+            $('#stage-' + stage + '-step').addClass('done');
+        }
+
+        function Load_Attachments(pk) {
+            $.ajax({
+                url: "/selfservice/Attachments/" + trainingCode + "/",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var containerDiv = $("#attachments-container");
+                    containerDiv.empty(); // clear the container div
+                    for (var i = 0; i < data.length; i++) {
+                        var docID = data[i].AuxiliaryIndex2;
+                        var tableID = data[i].Table_ID;
+                        var attachmentID = data[i].AuxiliaryIndex2;
+                        var File_Name = data[i].File_Name;
+                        var File_Extension = data[i].File_Extension;
+                        // create a new div for this attachment
+                        var attachmentDiv = $("<div>", {
+                            class: "col-lg-4 col-xl-3"
+                        });
+                        var fileManBoxDiv = $("<div>", {
+                            class: "file-man-box"
+                        });
+                        // create the form for deleting the attachment
+                        var deleteForm = $("<form>", {
+                            method: "POST"
+                        });
+                        deleteForm.append($("<input>", {
+                            type: "hidden",
+                            name: "docID",
+                            value: docID
+                        }));
+                        deleteForm.append($("<input>", {
+                            type: "hidden",
+                            name: "tableID",
+                            value: tableID
+                        }));
+                        var deleteButton = $("<button>", {
+                            class: "file-close",
+                            id: "file-close"
+                        }).append($("<i>", {
+                            class: "fa fa-times-circle"
+                        }));
+                        deleteButton.on("click", function (event) {
+                            event.preventDefault();
+                            $.ajax({
+                                type: 'POST',
+                                url: "/selfservice/RemoveAttachment/",
+                                data: {
+                                    docID: docID,
+                                    tableID: tableID,
+                                    leaveCode: pk,
+                                    csrfmiddlewaretoken: $(
+                                        'input[name=csrfmiddlewaretoken]').val()
+                                },
+                                success: function (data) {
+                                    if (data['success'] == true) {
+                                        iziToast.show({
+                                            theme: 'dark',
+                                            backgroundColor: '#239B56',
+                                            icon: 'las la-check-circle',
+                                            title: 'Yeah',
+                                            message: data['message'],
+                                            position: 'topRight',
+                                            progressBarColor: '#F4F6F7',
+                                        });
+                                        Load_Attachments(pk);
+                                        if (attachmentsDiv.children().length >
+                                            0) {
+                                            $("#leave_attachments_row")
+                                                .show(); // show the div if there are attachments
+                                        } else {
+                                            $("#leave_attachments_row")
+                                                .hide(); // hide the div if there are no attachments
+                                        }
+                                    } else {
+                                        iziToast.show({
+                                            theme: 'dark',
+                                            icon: 'las la-exclamation',
+                                            title: 'Error',
+                                            message: data['error'],
+                                            position: 'topRight',
+                                            progressBarColor: '#ff0800',
+                                        });
+                                    }
+                                },
+                                error: function (error) {
+                                    console.log(error)
+                                }
+                            });
+                        });
+                        fileManBoxDiv.append(deleteButton);
+                        // create the div for the file icon
+                        var fileImgBoxDiv = $("<div>", {
+                            class: "file-img-box"
+                        }).append($("<img>", {
+                            src: "{% static 'img/logo/f1.png' %}",
+                            alt: "icon"
+                        }));
+                        fileManBoxDiv.append(fileImgBoxDiv);
+                        // create the div for the file name
+                        var fileManTitleDiv = $("<div>", {
+                            class: "file-man-title"
+                        }).append($("<h5>", {
+                            class: "mb-0 text-overflow"
+                        }).text(File_Name + "." + File_Extension));
+                        fileManBoxDiv.append(fileManTitleDiv);
+                        attachmentDiv.append(fileManBoxDiv);
+                        containerDiv.append(attachmentDiv);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        function ApproversData(pk) {
+            $.ajax({
+                url: "/selfservice/ApproversData/" + pk + "/",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var tableBody = $('#approvers_table tbody');
+                    tableBody.empty();
+                    for (var i = 0; i < data.length; i++) {
+                        var Entry_No_ = data[i].Entry_No_;
+                        var Approver_ID = data[i].Approver_ID;
+                        var Sequence_No_ = data[i].Sequence_No_;
+                        var ApproverStatus = data[i].Status;
+                        var Last_Modified_By_User_ID = data[i].Last_Modified_By_User_ID;
+                        var Last_Date_Time_Modified = data[i].Last_Date_Time_Modified;
+
+                        var row = $('<tr>');
+                        row.append($('<td>').text(Entry_No_));
+                        row.append($('<td>').text(Approver_ID));
+                        row.append($('<td>').text(Sequence_No_));
+                        row.append($('<td>').text(ApproverStatus));
+                        row.append($('<td>').text(Last_Modified_By_User_ID));
+                        row.append($('<td>').text(moment(
+                                Last_Date_Time_Modified, "YYYY-MM-DD")
+                            .format('Do MMM YYYY')));
+                        tableBody.append(row);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        function showStage(stage) {
+            $('#stage' + stage).addClass('active');
+            $('#stage-' + stage + '-step').addClass('active');
+        }
+        $(function () {
+            $('.panel-heading').click(function (e) {
+                $('.panel-heading').removeClass('tab-collapsed');
+                var collapsCrnt = $(this).find('.collapse-controle').attr('aria-expanded');
+                if (collapsCrnt != 'true') {
+                    $(this).addClass('tab-collapsed');
+                }
+            });
+        })
+
+        $('#trainType').on('change', function () {
+            if (this.value == "1") {
+                $("#travelTypeRow").show(1000);
+                $('#venueRow').show(1500)
+                $('#travelType').prop('disabled', false)
+                $('#venue').prop('disabled', false)
+            } else {
+                $("#travelTypeRow").hide(1000);
+                $('#travelType').prop('disabled', true)
+                $("#ForegnDestinationsRow").hide(1000);
+                $('#destinationsForeign').prop('disabled', true)
+                $("#LocaldestinationsRow").hide(1400);
+                $('#destinationsLocal').prop('disabled', true)
+                $('#venue').prop('disabled', true)
+                $('#venueRow').hide(1500)
+            }
+        });
+        $('.myDestinations').on('change', function () {
+            if (this.value == "Other") {
+                $(".OtherDestinationRow").show(1000);
+                $('#OtherDestinationName').prop('disabled', false)
+            } else {
+                $(".OtherDestinationRow").hide(1000);
+                $('#OtherDestinationName').prop('disabled', true)
+            }
+        });
+        $('#isAdhocT').on('change', function () {
+            if (this.value == "True") {
+                $("#trainingNeedRow").hide(1000);
+                $('#trainingNeed').prop('disabled', true)
+            } else {
+                $("#trainingNeedRow").show(1000);
+                $('#trainingNeed').prop('disabled', false)
+            }
+        });
+
+    })
+</script>
+{% endblock %}

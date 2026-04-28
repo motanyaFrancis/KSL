@@ -1,0 +1,326 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+SALARY ADVANCE DETAILS
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper" style="padding-bottom: 5rem;">
+        <div class="row mb-2">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1.1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item ">
+                        <a href="{% url 'advance' %}" class="breadcrumbs text-dark">
+                            Salary Advance <span class="brs">{{res.Loan_Status}} </span>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item "><span class="breadcrumbs text-muted">
+                            {{res.Loan_No}}
+                        </span>
+                    </li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Loan_Status == "Application" %}
+                    <button class="button-88" type="button" data-bs-toggle="modal" data-bs-target="#Attachment">
+                        <i class="fas fa-upload mr-1" style="display:inline-block"></i> Upload Attachment</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="overview-content mt-4 row">
+            <div class="col-md-4">
+                <label class="custom-control" style="margin-left: -1.3rem;">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Loan Type: <span
+                            class="brs">{{res.Loan_Product_Name}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/coins.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Amount Requested: <span class="brs"
+                            id="amount_request_card">{{res.Amount_Requested}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/coins.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Repayment Amount: <span class="brs"
+                            id="repayment_amt_card">{{res.Repayment_Amount}} </span></span>
+
+                </label>
+            </div>
+        </div>
+        {% if res.Rejected_By_Approver == True and res.Status == 'Open' %}
+        <div class="row my-2 py-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            Rejection Comments
+                        </h4>
+                        <div class="row">
+                            <div class="chat-history">
+                                <ul class="m-b-0">
+                                    {% for comment in Comments %}
+                                    <li class="clearfix">
+                                        <div class="message-data">
+                                            <span class="message-data-time">{{comment.User_ID}}</span>
+                                        </div>
+                                        <div class="message my-message">{{comment.Comment}}</div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row py-3">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row">
+                                    <form class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Loan Number</label>
+                                            <input type="text" class="form-control" placeholder="{{res.Loan_No}}"
+                                                readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Application Date</label>
+                                            <input type="text" id="date_inserted" class="form-control"
+                                                placeholder="{{res.Application_Date}}" readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Loan Product</label>
+                                            <input type="text" class="form-control"
+                                                placeholder="{{res.Loan_Product_Name}}" readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Instalment</label>
+                                            <input type="text" class="form-control" placeholder="{{res.Instalment}}"
+                                                readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Issued Date</label>
+                                            <input type="text" id="issued_date" class="form-control"
+                                                placeholder="{{res.Issued_Date}}" readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Interest Calculation Method</label>
+                                            <input type="text" class="form-control"
+                                                placeholder="{{res.Interest_Calculation_Method}}" readonly>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Interest Rate</label>
+                                            <input type="text" class="form-control" placeholder="{{res.Interest_Rate}}"
+                                                readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Period Repayment</label>
+                                            <input type="text" class="form-control"
+                                                placeholder="{{res.Period_Repayment}}" readonly>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Total Repayment</label>
+                                            <input type="text" id="total_repayment" class="form-control"
+                                                placeholder="{{res.Total_Repayment}}" readonly>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">My
+                                    Attachments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="row">
+                                {% for data in file %}
+                                <div class="col-lg-4 col-xl-3">
+                                    <div class="file-man-box">
+                                        {% if res.Loan_Status == "Application" %}
+                                        <form action="{% url 'DeleteAdvanceAttachment' data.No_  %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="docID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="tableID" value="{{data.Table_ID}}">
+                                            <button class="file-close" id="file-close"><i
+                                                    class="fa fa-times-circle"></i></button>
+                                        </form>
+                                        {% endif %}
+                                        <div class="file-img-box"><img src="{% static 'img/logo/f1.png' %}" alt="icon">
+                                        </div>
+                                        <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                            <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                            <button class="file-download mx-1"><i
+                                                    class="fa fa-download text-success"></i></button>
+                                        </form>
+                                        <div class="file-man-title">
+                                            <h5 class="mb-0 text-overflow">
+                                                {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <img src="{% static 'icons/empty-box.png' %}" class="img-fluid" height="100" width="100"
+                                    alt="">
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if state == 'Application' %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'FnRequestSalaryAdvanceApproval' res.Loan_No %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif state == 'Being Processed' %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'FnCancelSalaryAdvanceApproval' res.Loan_No %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if state == 2 %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th id="long">Entry No</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}}</td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $("#ModifiedDate{{Approvers.Entry_No_}}")
+                                            .empty()
+                                            .append(new Date(
+                                                '{{Approvers.Last_Date_Time_Modified}}').toString());
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Upload Attachment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{% url 'UploadAdvanceAttachment' res.Loan_No %}" method="post" class="myForm"
+                    enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class=" mb-3">
+                        <label class="form-label">Attachments</label>
+                        <input class="form-control" name="attachment" type="file" multiple>
+                    </div>
+                    <button type="submit" class="btn button-88 my-3 w-100">Submit <i
+                            class="las la-arrow-right submit-icon"></i></button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#amount_request_card").empty().append(currency(
+            '{{res.Amount_Requested}}', {
+                separator: ','
+            }).format());
+        $("#repayment_amt_card").empty().append(currency(
+            '{{res.Repayment_Amount}}', {
+                separator: ','
+            }).format());
+        $("#date_inserted").attr("placeholder", moment(
+            '{{res.Application_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#issued_date").attr("placeholder", moment(
+            '{{res.Issued_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#total_repayment").attr("placeholder", currency(
+            '{{res.Total_Repayment}}', {
+                separator: ','
+            }).format()).val("").focus().blur();
+        $("#approveBtn").click(function () {
+            $("#approvalForm").toggle(500)
+        })
+    })
+</script>
+{% endblock %}

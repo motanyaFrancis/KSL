@@ -1,0 +1,79 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Surrender Number</label>
+                <input type="text" class="form-control" placeholder="{{data.No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Date Created</label>
+                <input type="text" class="form-control" placeholder="{{data.Date}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Pay Mode</label>
+                <input type="text" class="form-control" placeholder="{{data.User_Id}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Imprest Amount</label>
+                <input type="text" class="form-control" placeholder="{{data.Imprest_Amount}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label"> Actual Amount Spent</label>
+                <input type="text" class="form-control" placeholder="{{data.Actual_Amount_Spent}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Surrender Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Surrender_Date}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Account No</label>
+                <input type="text" class="form-control" placeholder="{{data.Account_No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Payee</label>
+                <input type="text" class="form-control" placeholder="{{data.Payee}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Due Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Due_Date}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label for="inputAddress" class="form-label">Purpose</label>
+                <textarea class="form-control" placeholder="{{data.Payment_Narration}}" rows="3" readonly></textarea>
+            </div>
+    </div>
+    </form>
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card" id="d-card">
+                <h4 class="mt-2 mx-2 text-dark">Imprest Surrender Lines</h4>
+                <div class="card-body">
+                    <table id="example"
+                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                        style="width:100%">
+                        <thead>
+                            <tr id="tops">
+                                <th id="long">Expenditure Type</th>
+                                <th>Description</th>
+                                <th>Actual Spent</th>
+                                <th>Remaining Amount</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for res in SurrenderLines %}
+                            <tr>
+                                <td>{{res.Expenditure_Type}}</td>
+                                <td>{{res.Description}}</td>
+                                <td>{{res.Actual_Spent}}</td>
+                                <td>{{res.Remaining_Amount}}</td>
+                                <td>{{res.Amount}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

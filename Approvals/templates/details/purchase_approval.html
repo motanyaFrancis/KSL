@@ -1,0 +1,56 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Requisition Number</label>
+                <input type="text" class="form-control" placeholder="{{data.No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Document Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Document_Date}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Employee No</label>
+                <input type="text" class="form-control" placeholder="{{data.Employee_No_}}" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Employee Name</label>
+                <input type="text" class="form-control" placeholder="{{data.Employee_Name}}" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Requested By</label>
+                <input type="text" class="form-control" placeholder="{{data.Requested_By}}" readonly>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card" id="d-card">
+            <h4 class="mt-2 mx-2 text-dark">Purchase Requisition Lines</h4>
+            <div class="card-body">
+                <table id="example" class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                    style="width:100%">
+                    <thead>
+                        <tr id="tops">
+                            <th id="long">Procurement Plan</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in PurchaseLines %}
+                        <tr>
+                            <td>{{res.Procurement_Plan}}</td>
+                            <td>{{res.Type}}</td>
+                            <td>{{res.Description}}</td>
+                            <td>{{res.Quantity}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,208 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+P9
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block main %}
+<style>
+    /* Center the calendar icon */
+    .input-group-append {
+        display: flex;
+        align-items: center;
+    }
+</style>
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<link rel="stylesheet" href="{% static 'plugins/datepicker/bootstrap-datepicker.min.css' %}">
+<section class="dash2">
+    <div class="content-wrapper general-bg">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Payroll Documents
+                    </h1>
+                    <form action="{% url 'FnGetOldSystemPayslip' %}" method="post" id="prev_payslips"
+                        style="display:none">
+                        {% csrf_token %}
+                        <div class="row my-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Select Month and Year<span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group date">
+                                    <input type="text" class="form-control" id="monthYearPicker" name="monthYear"
+                                        placeholder="Select month and year">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="button-88 w-100 mt-4">Submit <i
+                                        class="las la-arrow-right submit-icon"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    <form action="{% url 'FnGetOldSystemP9' %}" method="post" id="prev_p9" style="display:none">
+                        {% csrf_token %}
+                        <div class="row my-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Select Month and Year<span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group date">
+                                    <input type="text" class="form-control" id="YearPicker" name="Year"
+                                        placeholder="Select year">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="button-88 w-100 mt-4">Submit <i
+                                        class="las la-arrow-right submit-icon"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    <form action="{% url 'PayrollDocuments' %}" method="post" novalidate id="payroll_document_form">
+                        {% csrf_token %}
+                        <div class="row w-100 gx-2">
+                            <div class="col-md-12">
+                                <select class="form-select" id="document_type" name="document_type" required>
+                                    <option selected disabled value="0">--Select Document--</option>
+                                    <option value="1">Payslip</option>
+                                    <option value="2">P9</option>
+                                    <option value="3">P9 New</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12 mt-2" id="payRollDateDiv" style="display: none;">
+                                <select class="form-select" name="startDate" id="payRollDate" disabled>
+                                    <option selected disabled value="0">--Select Payslip Period--</option>
+                                    {% for res in payroll_periods %}
+                                    <option value="{{res.Starting_Date}}">{{res.Starting_Date}} - {{res.Name}}</option>
+                                    {% empty %}
+                                    <option disabled value="0">No Closed Payment Period</option>
+                                    {% endfor %}
+                                    <option value="1">Older Payslips</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12 mt-2" id="p9DateDiv" style="display: none;">
+                                <select class="form-select" name="startDate" id="p9Date" disabled>
+                                    <option selected disabled value="0">--Select P9 Period--</option>
+                                    {% for res in p9_years %}
+                                    <option value="{{res.year}}">{{res.year}}</option>
+                                    {% empty %}
+                                    <option disabled value="0">No Closed Payment Period</option>
+                                    {% endfor %}
+                                    <option value="2">Older P9</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="w-100 btn btn-warning mt-4" id="submit-button" disabled>
+                                    --Select
+                                    Payroll
+                                    Document-- </button>
+                            </div>
+                        </div>
+                    </form>
+                    <script>
+                        $(document).ready(function () {
+                            $('#document-select').on('change', function () {
+                                if (this.value == '1') {
+                                    $('#payRollDateDiv').show();
+                                    $('#p9DateDiv').hide();
+                                    $('#submit-button').prop('disabled', false);
+                                } else if (this.value == '2' || this.value == '3') {
+                                    $('#payRollDateDiv').hide();
+                                    $('#p9DateDiv').show();
+                                    $('#submit-button').prop('disabled', false);
+                                } else {
+                                    $('#payRollDateDiv').hide();
+                                    $('#p9DateDiv').hide(); 
+                                    $('#submit-button').prop('disabled', true);
+                                }
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="{% static 'plugins/datepicker/bootstrap-datepicker.min.js' %}"></script>
+<script src="{% static 'plugins/datepicker/bootstrap-datepicker.en-GB.min.js' %}">
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('#document_type').on('change', function () {
+            if (this.value == '1') {
+                $('#payRollDateDiv').show();
+                $('#p9DateDiv').hide();
+                $('#submit-button').prop('disabled', true);
+                $('#payRollDate').prop('disabled', false);
+                $('#submit-button').text('--Select Payslip Period--');
+            } else if (this.value == '2' || this.value == '3') {
+                $('#payRollDateDiv').hide();
+                $('#p9DateDiv').show();
+                $('#submit-button').prop('disabled', true);
+                $('#p9Date').prop('disabled', false);
+                $('#submit-button').text('--Select P9 Period--');
+            } else {
+                $('#payRollDateDiv').hide();
+                $('#p9DateDiv').hide();
+                $('#p9Date').prop('disabled', true);
+                $('#payRollDate').prop('disabled', true);
+                $('#submit-button').prop('disabled', false);
+                $('#submit-button').text('Submit');
+            }
+        });
+
+        $('#payRollDate, #p9Date').on('change', function () {
+            $('#submit-button').prop('disabled', false);
+            $('#submit-button').text('Submit');
+            $('#submit-button').removeClass('btn-warning').addClass('btn btn-primary');
+            $('#submit-button').html('Submit <i class="las la-arrow-right submit-icon"></i>');
+        });
+        $('#monthYearPicker').datepicker({
+            format: "mm/yyyy",
+            minViewMode: "months",
+            autoclose: true,
+            clearBtn: true
+        });
+        $('#YearPicker').datepicker({
+            format: "yyyy",
+            minViewMode: "years",
+            autoclose: true,
+            clearBtn: true
+        });
+        $("#payRollDate").on("change", function () {
+            var selectedValue = $(this).val();
+
+            if (selectedValue === "1") {
+                $("#payroll_document_form").hide();
+                $("#prev_payslips").show(500);
+            } else {
+                $("#payroll_document_form").show();
+                $("#prev_payslips").hide();
+            }
+        });
+
+        $("#p9Date").on("change", function () {
+            var selectedValue = $(this).val();
+
+            if (selectedValue === "2" || selectedValue === "3") {
+                $("#payroll_document_form").hide();
+                $("#prev_p9").show(500);
+            } else {
+                $("#payroll_document_form").show();
+                $("#prev_p9").hide();
+            }
+        });
+    });
+</script>
+{% endblock %}

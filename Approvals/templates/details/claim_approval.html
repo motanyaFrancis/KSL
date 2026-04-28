@@ -1,0 +1,70 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Claim Number</label>
+                <input type="text" class="form-control" placeholder="{{data.No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Date Created</label>
+                <input type="text" class="form-control" placeholder="{{data.Date}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Account No </label>
+                <input type="text" class="form-control" placeholder="{{data.Account_No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Account Name </label>
+                <input type="text" class="form-control" placeholder="{{data.Account_Name}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">User</label>
+                <input type="text" class="form-control" placeholder="{{data.User_Id}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Responsibility Center</label>
+                <input type="text" class="form-control" placeholder="{{data.Responsibility_Center}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Imprest Surrender Doc No</label>
+                <input type="text" class="form-control" placeholder="{{data.Imprest_Surrender_Doc__No}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Purpose</label>
+                <textarea class="form-control" placeholder="{{data.Payment_Narration}}" rows="3" readonly></textarea>
+            </div>
+    </div>
+    </form>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card" id="d-card">
+            <h4 class="mt-2 mx-2 text-dark">Staff Claim Lines</h4>
+            <div class="card-body">
+                <table id="example" class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                    style="width:100%">
+                    <thead>
+                        <tr id="tops">
+                            <th id="long">Claim Type</th>
+                            <th>Payment Type</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Expenditure Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in ClaimLines %}
+                        <tr>
+                            <td>{{res.Claim_Type}}</td>
+                            <td>{{res.Payment_Type}}</td>
+                            <td>{{res.Description}}</td>
+                            <td>{{res.Amount}}</td>
+                            <td>{{res.Expenditure_Date}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

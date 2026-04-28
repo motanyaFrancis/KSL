@@ -1,0 +1,319 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+TRANSPORT DETAILS
+{% endblock %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1.1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'Transport' %}" class="breadcrumbs text-dark"><span class="brs">{{res.Status}}
+                            </span>Transport Request
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="breadcrumbs text-muted">{{res.Request_No_}}
+                        </span>
+                    </li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Status == "Open"  %}
+                    <button class="button-88 me-md-2" type="button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop"><i class="las la-plus"></i> Add Traveling Employees</button>
+                    {% elif res.Status == "Released" %}
+                    <form action="{% url 'FnGenerateImprestReport' res.No_ %}" method="post"
+                        style="display:inline-block">
+                        {% csrf_token %}
+                        <button class="button-88" type="submit"> Preview Report</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form class="row g-2">
+                                            <div class="col-md-3">
+                                                <label class="form-label">Date Created</label>
+                                                <input type="text" id="date_inserted" class="form-control"
+                                                    placeholder="{{res.Request_Date}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Mode of Travel</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Mode_of_Travel}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Destination</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Destination}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Planned Start Date</label>
+                                                <input type="text" class="form-control" id="Trip_Planned_Start_Date"
+                                                    placeholder="{{res.Trip_Planned_Start_Date}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Planned Start Time</label>
+                                                <input type="text" class="form-control" id="Start_Time"
+                                                    placeholder="{{res.Start_Time}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Planned End Date</label>
+                                                <input type="text" class="form-control" id="Trip_Planned_End_Date"
+                                                    placeholder="{{res.Trip_Planned_End_Date}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Return Time</label>
+                                                <input type="text" class="form-control" id="Return_Time"
+                                                    placeholder="{{res.Return_Time}}" readonly>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="inputAddress" class="form-label">Reason for Travel</label>
+                                                <textarea class="form-control" placeholder="{{res.Reason_for_Travel}}"
+                                                    rows="3" readonly></textarea>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingTwo">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false"
+                                    aria-controls="collapseTwo">Traveling Employees Lines</button>
+                            </h5>
+                        </div>
+                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <table id="example"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr id="tops">
+                                            <th id="long">Employee Number</th>
+                                            <th id="long">Employee Name</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for line in lines %}
+                                        <tr>
+                                            <td>{{line.Employee_No_}}</td>
+                                            <td>{{line.Employee_Name}}</td>
+                                            <td>
+                                                <form action="{% url 'TransportDetails' res.Request_No_ %}"
+                                                    method="post" style="display: inline-block;">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="employeeNo"
+                                                        value="{{line.Employee_No_}}">
+                                                    <input type="hidden" name="myAction" value="delete">
+
+                                                    <button type="submit" class="btn btn-danger" data-toggle="tooltip"
+                                                        data-placement="top" title="Delete"><i
+                                                            class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                {% if res.Status == "Open" %}
+                <div class="myForm my-3">
+                    <form action="{% url 'SubmitTransport' res.Request_No_ %}" method="POST"
+                        style="display: inline-block;">
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="requestApproval">
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif res.Status == "Pending Approval" %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'SubmitTransport' res.Request_No_ %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="cancelApproval">
+                        <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if res.Status == "Pending Approval" %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th>Entry No</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}}</td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $(document).ready(function () {
+                                            $("#ModifiedDate{{Approvers.Entry_No_}}")
+                                                .empty().append(moment(
+                                                        '{{Approvers.Last_Date_Time_Modified}}', "YYYY-MM-DD")
+                                                    .format(
+                                                        'Do MMM YYYY'));
+                                        })
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Traveling Employees
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" id="frm_" action="{% url 'TransportDetails' res.Request_No_ %}" method="post"
+                        novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="lineNo" value="0">
+                        <input type="hidden" name="myAction" value="insert">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Employee</label>
+                                <select class="form-select" name="employeeNo">
+                                    <option selected disabled value="0">--Select--</option>
+                                    {% for employee in employees %}
+                                    <option value="{{employee.No_}}">
+                                        {{employee.First_Name}} {{employee.Last_Name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88  my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+<!-- End Report -->
+<script>
+    function getRep() {
+        var ren = document.forms['frm_'].elements['requisitionType'].options[document.forms['frm_'].elements[
+                'requisitionType'].selectedIndex]
+            .getAttribute('ren');
+
+        if (ren === 'False') {
+            $('.tableAmountRow').show(1000)
+            $('.tableAmount').prop('disabled', false);
+        } else if (ren === 'True') {
+            $('.tableAmount').prop('disabled', true);
+            $('.tableAmountRow').hide(1000)
+        }
+    }
+    $(document).ready(function () {
+        $("#date_inserted").attr("placeholder", moment(
+            '{{res.Request_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#Trip_Planned_Start_Date").attr("placeholder", moment(
+            '{{res.Trip_Planned_Start_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+        $("#Trip_Planned_End_Date").attr("placeholder", moment(
+            '{{res.Trip_Planned_End_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+        var startDateTime = moment('{{ res.Start_Time }}', 'HH:mm:ss');
+        var Return_Time = moment('{{ res.Return_Time }}', 'HH:mm:ss');
+
+        function formatTime(time) {
+            formattedTime = time.format('HH:mm A');
+
+            return formattedTime;
+
+        }
+
+        $("#Start_Time").attr("placeholder", formatTime(startDateTime));
+        $("#Return_Time").attr("placeholder", formatTime(Return_Time));
+
+    })
+</script>
+
+{% endblock %}

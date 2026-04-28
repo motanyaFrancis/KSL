@@ -1,0 +1,472 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% load static %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+<style>
+    .form-label {
+        line-height: 1.5;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+</style>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item ">
+                        <a href="{% url 'Appraisals' %}" class="breadcrumbs text-dark">
+                            <span class="brs">{{task_get_appraisals.Status}} </span> Employee Appraisals
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item "><span class="breadcrumbs text-muted">
+                            {{task_get_appraisals.Code}}
+                        </span></li>
+                </ol>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="overview-content mt-4 row">
+            <div class="col-md-4">
+                <label class="custom-control" style="margin-left: -1.3rem;">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Total targets: <span
+                            class="brs">{{targets|length}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/schedule.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Current Appraisal: <span
+                            class="brs">{{task_get_appraisals.CurrentAppraisal}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Department: <span class="brs"
+                            id="petty_cash_amount">{{task_get_appraisals.DepartmentCode}} </span></span>
+
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body bg-white">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form action="#" method="post">
+                                            {% csrf_token %}
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Appraiser No</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="{{task_get_appraisals.AppraiserNo}}" disabled>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Departmental Appraisal Period</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="{{task_get_appraisals.DepartmentalAppraisalPeriod}}"
+                                                        disabled>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Status </label>
+                                                    <input type="text" class="form-control"
+                                                        value="{{task_get_appraisals.Status}}" disabled>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Appraisal Year</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="{{task_get_appraisals.AppraisalYear}}" disabled>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingTwo">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                                    aria-expanded="true" aria-controls="collapseTwo">Appraisal Targets</button>
+                            </h5>
+                        </div>
+                        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <table id="example"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th id="long">Appraisal Type</th>
+                                            <th>Quarter</th>
+                                            <th>Self Appraisal Score</th>
+                                            <th>Supervisor Appraisal Score</th>
+                                            <th>Self Appraisal Comments</th>
+                                            <th>Supervisor Appraisal Comments</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for target in targets %}
+                                        {% if target.AppraisalType == task_get_appraisals.CurrentAppraisal %}
+                                        <tr>
+                                            <td>{{target.AppraisalType}}</td>
+                                            <td>{{target.Quarter}}</td>
+                                            <td>{{target.SelfAppraisalScore}}</td>
+                                            <td>{{target.SupervisorAppraisalScore}}</td>
+                                            <td>{{target.SelfAppraisalComments}}</td>
+                                            <td>{{target.SupervisorAppraisalComments}}</td>
+                                            <td>
+                                                <a href="#" class="btn br text-dark" data-toggle="tooltip"
+                                                    data-placement="top" title="Add Score" data-bs-toggle="modal"
+                                                    data-bs-target="#add_score{{target.Code}}"><i
+                                                        class="fas fa-plus"></i>
+                                                    {{task_get_appraisals.Status}} Score
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="add_score{{target.Code}}" data-bs-keyboard="false"
+                                            tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="staticBackdropLabel">
+                                                            {{task_get_appraisals.Status}} Score
+                                                        </h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <form class="myForm needs-validation"
+                                                            action="{% url 'FnAppraisalScores' target.Code %}"
+                                                            method="post" novalidate>
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="appraisal_id"
+                                                                value="{{task_get_appraisals.Code}}">
+                                                            <input type="hidden" name="myAction" value="modify">
+                                                            <input type="hidden" name="isisSelfAppraisal"
+                                                                value="{% if task_get_appraisals.Status == 'Self Appraisal' %} True {% else %} False {% endif %}">
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <label class="form-label">Score</label>
+                                                                    <input type="text" class="form-control" name="score"
+                                                                        placeholder="" required>
+                                                                    <p class="text-small brs">Maximum Score:
+                                                                        ({{target.Maximum_Target_Score}})</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <label class="form-label">Comments</label>
+                                                                    <textarea class="form-control" name="comments"
+                                                                        rows="3"></textarea>
+                                                                </div>
+                                                            </div>
+                                                            <button type="submit" class="btn button-88 my-3 w-100">Save
+                                                                <i class="las la-arrow-right submit-icon"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    {% if task_get_appraisals.CurrentAppraisal == "End Year" %}
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseFour"
+                                    aria-expanded="false" aria-controls="collapseFour">Recommended
+                                    Trainings</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse show" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <button class="btn br text-dark my-3" type="button" type="button" data-bs-toggle="modal"
+                                    data-bs-target="#Attachment"><i class="las la-plus"></i>Add
+                                    Training</button>
+                                <table id="example"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr id="tops">
+                                            <th id="long">Recommended Training ByAppraiser</th>
+                                            <th>Recommended TrainingBy Appraisee</th>
+                                            <th>Training Date</th>
+                                            <th>TrainingDuration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for training in trainings %}
+                                        <tr>
+                                            <td>{{training.RecommendedTrainingByAppraiser}}</td>
+                                            <td>{{training.RecommendedTrainingByAppraisee}}</td>
+                                            <td id="Date{{training.LineNo}}">
+                                                {{training.Date}}
+                                            </td>
+                                            <td>{{training.TrainingDuration}}</td>
+                                            <script>
+                                                $(document).ready(function () {
+                                                    $("#Date{{training.LineNo}}")
+                                                        .empty().append(moment(
+                                                                '{{training.Date}}',
+                                                                "YYYY-MM-DD")
+                                                            .format(
+                                                                'Do MMM YYYY'));
+                                                })
+                                            </script>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFive">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseFive"
+                                    aria-expanded="false" aria-controls="collapseFive">{{task_get_appraisals.Status}}
+                                    Comments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFive" class="collapse show" aria-labelledby="headingFive"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                {% if task_get_appraisals.Status == 'Self Appraisal' and task_get_appraisals.CurrentAppraisal == "End Year" %}
+                                <form action="{% url 'FnAppraiseeComments' task_get_appraisals.Code %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="myAction" value="insert">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Final Comments</label>
+                                            <textarea class="form-control" name="finalComments" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Comments to Supervisor</label>
+                                            <textarea class="form-control" name="commentsToSupervisor"
+                                                rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <button type="submit" class="btn br text-dark"><i class="las la-plus"></i>
+                                                Add Comment</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                {% elif task_get_appraisals.Status != 'Self Appraisal' and task_get_appraisals.CurrentAppraisal == "End Year" and is_appraiser == True %}
+                                <form action="{% url 'FnSupervisor1Comments' task_get_appraisals.Code %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="myAction" value="insert">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Comments</label>
+                                            <textarea class="form-control" name="comments" rows="2"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Reward Sanction</label>
+                                            <select name="recoRewardSanction" id="recoRewardSanction"
+                                                class="form-select">
+                                                <option value="0" selected disabled>
+                                                    --select--
+                                                </option>
+                                                <option value="1">Salary Bonus</option>
+                                                <option value="2">Warning/Cautionary Letter</option>
+                                                <option value="3">Dismissal/Termination</option>
+                                                <option value="4">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="display: none;" id="otherRewardSanctionRow">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Other Reward Sanction</label>
+                                            <input type="text" name="otherRewardSanction" id="otherRewardSanction"
+                                                class="form-control" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <button type="submit" class="btn br text-dark"><i class="las la-plus"></i>
+                                                Add Comment</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                {% elif task_get_appraisals.Status != 'Self Appraisal' and task_get_appraisals.CurrentAppraisal == "End Year" and is_appraiser2 == True %}
+                                <form action="{% url 'FnSupervisor2Comments' task_get_appraisals.Code %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="myAction" value="insert">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Comments</label>
+                                            <textarea class="form-control" name="comments" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <button type="submit" class="btn br text-dark"><i class="las la-plus"></i>
+                                                Add Comment</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-4">
+            <div class="col-md-12 text-center">
+                <form action="{% url 'FnSubmitAppraisal' task_get_appraisals.Code %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn button-88 w-75">Submit Appraisal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class=" modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Add Training
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'FnRecommendedTrainings' task_get_appraisals.Code %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="insert">
+                        <input type="hidden" name="lineNo" value="0">
+                        <input type="hidden" name="isAppraiseeRecommendation"
+                            value="{% if task_get_appraisals.Status == 'Self Appraisal' %}True {% else %} False {% endif %}">
+
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <label class="form-label">Recommended Training</label>
+                                    <textarea class="form-control" name="recommendedTraining" rows="3"
+                                        required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Training Date</label>
+                                <input type="date" class="form-control" name="trainingDate">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Training Duration</label>
+                                <input type="text" class="form-control" name="trainingDuration">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn button-88 my-3 leave_submit w-100">Save <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<script>
+    $(document).ready(function () {
+        var documentStatus = '{{res.Status}}';
+        var isReturnSameDay = '{{res.Return_same_day}}';
+        var daysApplied = '{{res.Days_Applied}}';
+
+        if (documentStatus === 'Open') {
+            $('#leaveType').prop('disabled', false);
+            $('#start_date').prop('disabled', false);
+            $('#isReturnSameDay').prop('disabled', false);
+            $('#directorReliever').prop('disabled', false);
+            if (isReturnSameDay === "False") {
+                $('#daysApplied').prop('disabled', false);
+            }
+        }
+
+        $('#recoRewardSanction').on('change', function (e) {
+            e.preventDefault();
+            var Code = $("#recoRewardSanction").val();
+            if (Code == '4') {
+                $('#otherRewardSanctionRow').show(600);
+                $('#otherRewardSanction').prop('disabled', false);
+
+            } else {
+                $('#otherRewardSanctionRow').hide();
+                $('#otherRewardSanction').prop('disabled', true);
+            }
+        });
+
+        $("#approveBtn").click(function () {
+            $("#approvalForm").toggle(500)
+        })
+        $("#application_date").attr("placeholder", moment(
+            '{{res.Application_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#resumption_date").attr("placeholder", moment(
+            '{{res.Resumption_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#planner_start_date").attr("placeholder", moment(
+            '{{res.Planner_Start_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#end_date").attr("placeholder", moment(
+            '{{res.End_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+    })
+</script>
+{% endblock %}

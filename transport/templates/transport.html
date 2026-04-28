@@ -1,0 +1,381 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+TRANSPORT
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 5rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Transport
+                        <span>
+                            <button type="submit" class="button-87" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdrop" style="float: right;"> <i
+                                    class="las la-plus text-white" style="font-size:15px;"></i> New Transport Request
+                            </button>
+                        </span>
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link" data-bs-toggle="tab">Open
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{open_transport|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#pending" class="nav-link" data-bs-toggle="tab">Pending Approval
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{pending_transport|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#profile" class="nav-link active" data-bs-toggle="tab">Approved
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{released|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Request Date</th>
+                                                <th>Transport Status</th>
+                                                <th>Destination</th>
+                                                <th>Planned Start Date</th>
+                                                <th>Planned End Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for res in open_transport %}
+                                            <tr>
+                                                <td id="open_Request_Date{{res.Request_No_}}">
+                                                    {{res.Request_Date}}</td>
+                                                <td>{{res.Transport_Status}}</td>
+                                                <td>{{res.Destination}}</td>
+                                                <td id="open_Trip_Planned_Start_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_Start_Date}}</td>
+                                                <td id="open_Trip_Planned_End_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_End_Date}}</td>
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $("#open_Request_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Request_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#open_Trip_Planned_Start_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_Start_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#open_Trip_Planned_End_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_End_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+                                                    })
+                                                </script>
+                                                <td>
+                                                    <a href="{% url 'TransportDetails' res.Request_No_%}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pending">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Request Date</th>
+                                                <th>Transport Status</th>
+                                                <th>Destination</th>
+                                                <th>Planned Start Date</th>
+                                                <th>Planned End Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for res in pending_transport %}
+                                            <tr>
+                                                <td id="pending_Request_Date{{res.Request_No_}}">
+                                                    {{res.Request_Date}}</td>
+                                                <td>{{res.Transport_Status}}</td>
+                                                <td>{{res.Destination}}</td>
+                                                <td id="pending_Trip_Planned_Start_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_Start_Date}}</td>
+                                                <td id="pending_Trip_Planned_End_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_End_Date}}</td>
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $("#pending_Request_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Request_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#pending_Trip_Planned_Start_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_Start_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#pending_Trip_Planned_End_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_End_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+                                                    })
+                                                </script>
+                                                <td>
+                                                    <a href="{% url 'TransportDetails' res.Request_No_%}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade show active" id="profile">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Request Date</th>
+                                                <th>Transport Status</th>
+                                                <th>Destination</th>
+                                                <th>Planned Start Date</th>
+                                                <th>Planned End Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for res in released %}
+                                            <tr>
+                                                <td id="released_Request_Date{{res.Request_No_}}">
+                                                    {{res.Request_Date}}</td>
+                                                <td>{{res.Transport_Status}}</td>
+                                                <td>{{res.Destination}}</td>
+                                                <td id="released_Trip_Planned_Start_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_Start_Date}}</td>
+                                                <td id="released_Trip_Planned_End_Date{{res.Request_No_}}">
+                                                    {{res.Trip_Planned_End_Date}}</td>
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $("#released_Request_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Request_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#released_Trip_Planned_Start_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_Start_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+
+                                                        $("#released_Trip_Planned_End_Date{{res.Request_No_}}")
+                                                            .empty().append(moment(
+                                                                    '{{res.Trip_Planned_End_Date}}',
+                                                                    "YYYY-MM-DD")
+                                                                .format(
+                                                                    'Do MMM YYYY'));
+                                                    })
+                                                </script>
+                                                <td>
+                                                    <a href="{% url 'TransportDetails' res.Request_No_%}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">New Transport Request
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" id="TransportForm" action="{% url 'Transport' %}" method="post" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="reqNo" value="">
+                        <input type="hidden" name="myAction" value="insert">
+                        <div class="row my-2 gx-1">
+                            <div class="col-md-4">
+                                <label class="form-label">Transport Mode <span class="text-danger">*</span></label>
+                                <select class="form-select" name="transportMode" required>
+                                    <option selected disabled value="0">--Select Option--</option>
+                                    <option value="1">Road</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Travel Type </label>
+                                <select class="form-select" name="travelType" id="travelType" required>
+                                    <option selected disabled value="0">--Select Option--</option>
+                                    <option value="0">Local</option>
+                                    <option value="1">Foregn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Destination</label>
+                                <select class="form-select" name="destination">
+                                    <option class="after" value="" disabled>--Select--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" name="startDate">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control" name="startTime">
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-8">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" name="endDate">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control" name="endTime">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col-md-4">
+                                <label class="form-label">Use Employee Vehicle<span class="text-danger">*</span></label>
+                                <select class="form-select" name="useEmployeeVehicle" required>
+                                    <option selected disabled value="0">--Select Option--</option>
+                                    <option value="True">Yes</option>
+                                    <option value="False">No</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Car Capacity</label>
+                                <input type="text" class="form-control" name="carCapacity">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Calculate Allowance<span class="text-danger">*</span></label>
+                                <select class="form-select" name="calculateAllowance" required>
+                                    <option selected disabled value="0">--Select Option--</option>
+                                    <option value="True">Yes</option>
+                                    <option value="False">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="purpose" class="form-label">Traveling Reason <span
+                                        class="text-danger">*</span></label>
+                                <textarea class="form-control" name="travelingReason" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" id="sasa" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+<script>
+    $(document).ready(function () {
+        const $travelType = $('#travelType');
+        $travelType.on('change', function (e) {
+            e.preventDefault();
+            var travelType = this.value;
+            if (travelType != null) {
+                $("#TransportForm select[name='destination']").find('.after').nextAll().remove();
+                $.ajax({
+                    type: 'get',
+                    url: '/selfservice/ImprestDestinations/',
+                    dataType: 'json',
+                    data: {
+                        travelType: travelType
+                    },
+                    success: function (response) {
+                        let options = '';
+                        if (response.length === 0) {
+                            options =
+                                '<option value="" disabled selected>No destinations </option>';
+                        } else {
+                            for (var i = 0; i < response.length; i++) {
+                                options += '<option value=' + response[i].Destination_Code +
+                                    '>' + response[i].Destination_Code + '</option>';
+                            }
+                        }
+                        $("#TransportForm select[name='destination']").find('.after').after(
+                            options);
+                    },
+                    error: function (response) {
+                        console.log('Something went wrong');
+                    }
+                });
+            } else {
+                $("#TransportForm select[name='destination']").find('.after').nextAll().remove();
+            }
+        });
+
+    })
+</script>
+{% endblock %}

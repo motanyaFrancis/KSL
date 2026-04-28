@@ -1,0 +1,682 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+PURCHASE REQUISITION DETAIL
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item ">
+                        <a href="{% url 'purchase' %}" class="breadcrumbs text-dark">
+                            <span class="brs">{{res.Status}} </span> Purchase Request
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item "><span class="breadcrumbs text-muted">
+                            {{res.No_}}
+                        </span>
+                    </li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Status == "Open"  %}
+                    <button class="button-87 me-md-2" type="button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#Attachment"><i class="fas fa-upload mr-1"></i> Upload Attachment</button>
+                    <button class="button-87 me-md-2" type="button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop"><i class="las la-plus"></i>Add Requisition
+                        Lines</button>
+                    {% elif res.Status == "Released" %}
+                    <form action="{% url 'FnGeneratePurchaseReport' res.No_ %}" method="post"
+                        style="display:inline-block">
+                        {% csrf_token %}
+                        <button class="button-87" type="submit"> Preview Report</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="overview-content mt-4 row">
+            <div class="col-md-4">
+                <label class="custom-control" style="margin-left: -1.3rem;">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Procurement Plan: <span
+                            class="brs">{{res.Procurement_Plan}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/schedule.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Order Date: <span id="order_date_card"
+                            class="brs">{{res.Order_Date}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/schedule.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Document Date: <span class="brs"
+                            id="Expected_Receipt_Date">{{res.Document_Date}}</span></span>
+
+                </label>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row">
+            <div class="col-lg-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Requisition Number</label>
+                                                <input type="text" class="form-control" placeholder="{{res.No_}}"
+                                                    readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Employee No</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Employee_No_}}" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Employee Name</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Employee_Name}}" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Requested By</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Requested_By}}" readonly>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label class="form-label">Reason Description</label>
+                                                <textarea class="form-control" placeholder="{{res.Reason_Description}}"
+                                                    readonly></textarea>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingThree">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false"
+                                    aria-controls="collapseThree">Purchase Requisition
+                                    Lines</button>
+                            </h5>
+                        </div>
+                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row mt-4">
+                                    <div class="col-md-12">
+                                        <table id="example"
+                                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                            style="width:100%">
+                                            <thead>
+                                                <tr id="tops">
+                                                    <th id="long">Procurement Plan</th>
+                                                    <th>Type</th>
+                                                    <th>Description</th>
+                                                    <th>Quantity</th>
+                                                    {% if res.Status == "Open"%}
+                                                    <th>Actions</th>
+                                                    {% endif %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for line in line %}
+                                                <tr>
+                                                    <td>{{line.Procurement_Plan}}</td>
+                                                    <td>{{line.Type}}</td>
+                                                    <td>{{line.Description}}</td>
+                                                    <td>{{line.Quantity}}</td>
+                                                    {% if res.Status == "Open"%}
+                                                    <td>
+                                                        <form
+                                                            action="{% url 'FnDeletePurchaseRequisitionLine' line.AuxiliaryIndex1 %}"
+                                                            method="post" style="display: inline-block;">
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="lineNo"
+                                                                value="{{line.Line_No_}}">
+                                                            <button type="submit" class="btn btn-danger"
+                                                                data-toggle="tooltip" data-placement="top"
+                                                                title="Delete"><i class="fas fa-trash-alt"></i>
+                                                            </button>
+                                                        </form>
+                                                        <button class="btn btn-primary" data-bs-toggle="modal"
+                                                            data-bs-target="#staticBackdrop{{line.Line_No_}}"
+                                                            data-toggle="tooltip" data-placement="top" title="Edit"><i
+                                                                class="fas fa-edit"></i>
+                                                        </button>
+                                                        <div class="modal fade" id="staticBackdrop{{line.Line_No_}}"
+                                                            data-bs-backdrop="static" data-bs-keyboard="false"
+                                                            tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                                            aria-hidden="true">
+                                                            <div class="modal-dialog  modal-dialog-scrollable modal-lg">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title"
+                                                                            id="staticBackdropLabel">
+                                                                            <i class="las la-edit"></i>
+                                                                            Edit Purchase Requisition
+                                                                            Line
+                                                                            <span
+                                                                                class="editSpan">{{line.Line_No_}}</span>
+
+                                                                        </h5>
+                                                                        <button type="button"
+                                                                            class="btn-close btn-close-white"
+                                                                            data-bs-dismiss="modal"
+                                                                            aria-label="Close"></button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <form class="myForm"
+                                                                            action="{% url 'PurchaseDetail' res.No_ %}"
+                                                                            method="post" id="EditPurchaseForm"
+                                                                            novalidate>
+                                                                            {% csrf_token %}
+                                                                            <div class="row">
+                                                                                <div class="col-md-12">
+                                                                                    <input type="hidden" name="lineNo"
+                                                                                        value="{{line.Line_No_}}">
+                                                                                    <input type="hidden" name="myAction"
+                                                                                        value="modify">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <div class="col-md-12">
+                                                                                    <label
+                                                                                        class="form-label">Procurement
+                                                                                        Plan Item
+                                                                                    </label>
+                                                                                    <select class="form-select"
+                                                                                        name="procPlanItem"
+                                                                                        id="EditprocPlanItem">
+                                                                                        <option selected
+                                                                                            value="{{line.Procurement_Plan}}">
+                                                                                            {{line.Procurement_Plan}}
+                                                                                        </option>
+                                                                                        {% for res in plans %}
+                                                                                        <option
+                                                                                            value="{{res.Plan_Item_No}}"
+                                                                                            itemNo="{{res.No_}}">
+                                                                                            {{res.Item_Description}}
+                                                                                        </option>
+                                                                                        {% endfor %}
+                                                                                    </select>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <div class="col-md-6">
+                                                                                    <label class="form-label">Unit
+                                                                                        of Measure <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <select class="form-select"
+                                                                                        name="Unit_of_Measure"
+                                                                                        id="EditUnit_of_Measure{{line.Line_No_}}">
+                                                                                        <option class="after" value="">
+                                                                                            --Select--
+                                                                                        </option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="col-md-6">
+                                                                                    <label class="form-label">Quantity
+                                                                                        <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input type="number"
+                                                                                        class="form-control"
+                                                                                        name="quantity"
+                                                                                        value="{{line.Quantity}}">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <div class="col-md-12">
+                                                                                    <label class="form-label">Item
+                                                                                        Specification
+                                                                                        <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <textarea class="form-control"
+                                                                                        rows="3" name="specification"
+                                                                                        placeholder=""
+                                                                                        required>{{line.Description}}</textarea>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <button type="submit"
+                                                                                class="btn btn-success my-3 w-100">Submit</button>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <script>
+                                                            // Edit
+                                                            $('#EditProcPlanItem{{line.Line_No_}}').on(
+                                                                'change',
+                                                                function (e) {
+                                                                    e.preventDefault();
+                                                                    let selectedOption = $(this).find(
+                                                                        'option:selected');
+                                                                    let ItemNumber = selectedOption.attr('itemNo');
+                                                                    if (ItemNumber != null) {
+                                                                        $("#EditPurchaseForm select[name='Unit_of_Measure']")
+                                                                            .find(
+                                                                                '.after').nextAll()
+                                                                            .remove();
+                                                                        $.ajax({
+                                                                            type: 'get',
+                                                                            url: '{% url "itemUnitOfMeasure" %}',
+                                                                            dataType: 'json',
+                                                                            data: {
+                                                                                ItemNumber: ItemNumber
+                                                                            },
+                                                                            success: function (
+                                                                                response
+                                                                            ) {
+                                                                                let options =
+                                                                                    '';
+                                                                                for (var i =
+                                                                                        0; i <
+                                                                                    response
+                                                                                    .value
+                                                                                    .length; i++
+                                                                                ) {
+                                                                                    if (response
+                                                                                        .value[
+                                                                                            i
+                                                                                        ]
+                                                                                        .Item_No_ ==
+                                                                                        ItemNumber
+                                                                                    ) {
+                                                                                        options
+                                                                                            +=
+                                                                                            '<option value=' +
+                                                                                            response
+                                                                                            .value[
+                                                                                                i
+                                                                                            ]
+                                                                                            .Code +
+                                                                                            '>' +
+                                                                                            response
+                                                                                            .value[
+                                                                                                i
+                                                                                            ]
+                                                                                            .Code +
+                                                                                            ' ' +
+                                                                                            '-' +
+                                                                                            ' ' +
+                                                                                            '(' +
+                                                                                            response
+                                                                                            .value[
+                                                                                                i
+                                                                                            ]
+                                                                                            .Qty__per_Unit_of_Measure +
+                                                                                            ' ' +
+                                                                                            'PER' +
+                                                                                            ' ' +
+                                                                                            response
+                                                                                            .value[
+                                                                                                i
+                                                                                            ]
+                                                                                            .Code +
+                                                                                            ')' +
+                                                                                            '</option>';
+
+                                                                                    }
+                                                                                }
+                                                                                $("#EditPurchaseForm select[name='Unit_of_Measure']")
+                                                                                    .find(
+                                                                                        '.after'
+                                                                                    )
+                                                                                    .after(
+                                                                                        options
+                                                                                    );
+
+                                                                            },
+                                                                            error: function (
+                                                                                response
+                                                                            ) {
+                                                                                console
+                                                                                    .log(
+                                                                                        'Something went wrong'
+                                                                                    );
+                                                                            }
+                                                                        });
+                                                                    } else {
+                                                                        $("#EditPurchaseForm select[name='Unit_of_Measure']")
+                                                                            .find(
+                                                                                '.after').nextAll()
+                                                                            .remove();
+                                                                    }
+                                                                });
+                                                        </script>
+                                                    </td>
+                                                    {% endif %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">My
+                                    Attachments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="row my-2">
+                                {% for data in file %}
+                                <div class="col-lg-4 col-xl-3">
+                                    <div class="file-man-box">
+                                        {% if res.Status == 'Open' %}
+                                        <form action="{% url 'DeletePurchaseAttachment' data.No_  %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="docID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="tableID" value="{{data.Table_ID}}">
+                                            <button class="file-close" id="file-close"><i
+                                                    class="fa fa-times-circle"></i></button>
+                                        </form>
+                                        {% endif %}
+                                        <div class="file-img-box"><img src="{%  static 'img/logo/logo.jpeg' %}"
+                                                alt="icon">
+                                        </div>
+                                        <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                            <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                            <button class="file-download mx-1"><i
+                                                    class="fa fa-download text-success"></i></button>
+                                        </form>
+                                        <div class="file-man-title">
+                                            <h5 class="mb-0 text-overflow">
+                                                {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <img src="{% static 'icons/empty-box.png' %}" class="img-fluid" height="100" width="100"
+                                    alt="">
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if res.Rejected_By_Approver == True and res.Status == 'Open' %}
+        <div class="row my-2 py-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            Rejection Comments
+                        </h4>
+                        <div class="row">
+                            <div class="chat-history">
+                                <ul class="m-b-0">
+                                    {% for comment in Comments %}
+                                    <li class="clearfix">
+                                        <div class="message-data">
+                                            <span class="message-data-time">{{comment.User_ID}}</span>
+                                        </div>
+                                        <div class="message my-message">{{comment.Comment}}</div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="row">
+            <div class="col-md-12">
+                {% if res.Status == "Open" %}
+                <div class="myForm my-3">
+                    <form action="{% url 'PurchaseApprove' res.No_ %}" method="POST" style="display: inline-block;">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" name="requistionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif res.Status == "Pending Approval" %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'PurchaseCancel' res.No_ %}" method="POST" class="myForm" id="approvalForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="requistionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if res.Status == "Pending Approval" %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th id="long">Entry No.</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}}</td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $("#ModifiedDate{{Approvers.Entry_No_}}")
+                                            .empty().append(moment(
+                                                    '{{Approvers.Last_Date_Time_Modified}}', "YYYY-MM-DD")
+                                                .format(
+                                                    'Do MMM YYYY'));
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog  modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Purchase Requisition Line
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" action="{% url 'PurchaseDetail' res.No_ %}" method="post" id="PurchaseForm"
+                        novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="lineNo" value="0">
+                        <input type="hidden" name="myAction" value="insert">
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label class="form-label">Procurement Plan Item </label>
+                                <select class="form-select" name="procPlanItem" id="procPlanItem">
+                                    <option selected disabled value="0">--Select--</option>
+                                    {% for res in plans %}
+                                    <option value="{{res.Plan_Item_No}}" itemNo="{{res.No_}}">{{res.Item_Description}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row my-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Unit of Measure <span class="text-danger">*</span></label>
+                                <select class="form-select" name="Unit_of_Measure" id="Unit_of_Measure">
+                                    <option class="after" value="" disabled>--Select--</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Quantity <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" name="quantity">
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label class="form-label"> Item Specification <span class="text-danger">*</span></label>
+                                <textarea class="form-control" rows="3" name="specification" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Upload Attachment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{% url 'UploadPurchaseAttachment' res.No_ %}" method="post" class="myForm"
+                    enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class=" mb-3">
+                        <label class="form-label">Attachments</label>
+                        <input class="form-control" name="attachment" type="file" multiple>
+                    </div>
+                    <button type="submit" class="button-88 my-3 w-100">Submit <i
+                            class="las la-arrow-right submit-icon"></i></button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#order_date_card")
+            .empty().append(moment(
+                    '{{res.Order_Date}}', "YYYY-MM-DD")
+                .format(
+                    'Do MMM YYYY'));
+        $("#Expected_Receipt_Date")
+            .empty().append(moment(
+                    '{{res.Document_Date}}', "YYYY-MM-DD")
+                .format(
+                    'Do MMM YYYY'));
+
+        $("#date_inserted").attr("placeholder", moment(
+            '{{res.Document_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+        $('#procPlanItem').on('change', function (e) {
+            e.preventDefault();
+            // Get the selected option
+            var selectedOption = $(this).find('option:selected');
+            var ItemNumber = selectedOption.attr('itemNo');
+            if (ItemNumber != null) {
+                $("#PurchaseForm select[name='Unit_of_Measure']").find('.after').nextAll().remove();
+                $.ajax({
+                    type: 'get',
+                    url: '{% url "itemUnitOfMeasure" %}',
+                    dataType: 'json',
+                    data: {
+                        ItemNumber: ItemNumber
+                    },
+                    success: function (response) {
+                        let options = '';
+                        for (var i = 0; i < response.value.length; i++) {
+                            if (response.value[i].Item_No_ == ItemNumber) {
+                                options += '<option value=' + response.value[i]
+                                    .Code + '>' + response.value[i].Code + ' ' + '-' + ' ' +
+                                    '(' +
+                                    response.value[i].Qty__per_Unit_of_Measure + ' ' +
+                                    'PER' + ' ' +
+                                    response.value[i].Code + ')' +
+                                    '</option>';
+
+                            }
+                        }
+                        $("#PurchaseForm select[name='Unit_of_Measure']").find('.after')
+                            .after(
+                                options);
+
+                    },
+                    error: function (response) {
+                        console.log('Something went wrong');
+                    }
+                });
+            } else {
+                $("#PurchaseForm select[name='Unit_of_Measure']").find('.after').nextAll().remove();
+            }
+        });
+
+    })
+</script>
+{% endblock %}

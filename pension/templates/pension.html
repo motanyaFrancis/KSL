@@ -1,0 +1,304 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+PURCHASE REQUISITION
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 5rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Pension & Beneficiaries
+                        <span>
+                            <button type="submit" class="button-87" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdrop" style="float: right;"> <i
+                                    class="las la-plus text-white" style="font-size:15px;"></i> Add Beneficiary
+                            </button>
+                        </span>
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link active" data-bs-toggle="tab">Beneficiaries
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{new_beneficiaries|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#profile" class="nav-link" data-bs-toggle="tab">Pension
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{new_pension|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade active show" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>First Name</th>
+                                                <th>Middle Name</th>
+                                                <th>Last Name</th>
+                                                <th>Date of Birth</th>
+                                                <th>Gender</th>
+                                                <th>phone</th>
+                                                <th>Percentage</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for beneficiary in new_beneficiaries %}
+                                            <tr>
+                                                <td>{{beneficiary.FirstName}}</td>
+                                                <td>{{beneficiary.MiddleName}}</td>
+                                                <td>{{beneficiary.LastName}}</td>
+                                                <td>{{beneficiary.DateofBirth}}</td>
+                                                <td>{{beneficiary.Gender}}</td>
+                                                <td>{{beneficiary.PhoneNo}}</td>
+                                                <td>{{beneficiary.Percentage}}</td>
+                                                <td>
+                                                    <button class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#beneficiary{{beneficiary.DateofBirth}}{{beneficiary.PhoneNo}}"
+                                                        data-toggle="tooltip" data-placement="top" title="edit"> Edit <i
+                                                            class="fas fa-edit"></i>
+                                                    </button>
+                                                </td>
+                                                <div class="modal fade"
+                                                    id="beneficiary{{beneficiary.DateofBirth}}{{beneficiary.PhoneNo}}"
+                                                    data-bs-keyboard="false" tabindex="-1"
+                                                    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                    <div
+                                                        class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title">Edit Beneficiary
+                                                                    {{beneficiary.FirstName}}
+                                                                </h5>
+                                                                <button type="button" class="btn-close btn-close-white"
+                                                                    data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form class="myForm " action="{% url 'pension' %}"
+                                                                    method="post" novalidate>
+                                                                    {% csrf_token %}
+                                                                    <input type="hidden" name="myAction" value="modify">
+                                                                    <input type="hidden" name="BeneficiaryNo"
+                                                                        value="{{beneficiary.BeneficiaryNo}}">
+                                                                    <label for="firstName" class="form-label">First
+                                                                        Name</label>
+                                                                    <input type="text" class="form-control mb-3"
+                                                                        name="firstName"
+                                                                        value="{{beneficiary.FirstName}}">
+
+                                                                    <label for="middleName" class="form-label">Middle
+                                                                        Name</label>
+                                                                    <input type="text" class="form-control mb-3"
+                                                                        name="middleName"
+                                                                        value="{{beneficiary.MiddleName}}">
+
+                                                                    <label for="lastName" class="form-label">Last
+                                                                        Name</label>
+                                                                    <input type="text" class="form-control mb-3"
+                                                                        name="lastName"
+                                                                        value="{{beneficiary.LastName}}">
+
+                                                                    <div class="row">
+                                                                        <div class="col">
+                                                                            <label for="dateOfBirth"
+                                                                                class="form-label">Date of
+                                                                                Birth</label>
+                                                                            <input type="date" class="form-control mb-3"
+                                                                                name="dateOfBirth"
+                                                                                value="{{beneficiary.DateofBirth}}">
+                                                                        </div>
+                                                                        <div class="col">
+                                                                            <label for="gender"
+                                                                                class="form-label">Gender</label>
+                                                                            <select name="gender" class="form-select">
+                                                                                {% if beneficiary.Gender == 'Male' %}
+                                                                                <option value="1" selected>Female
+                                                                                </option>
+                                                                                <option value="2">Male</option>
+                                                                                <option value="3">Other</option>
+                                                                                {% elif beneficiary.Gender == 'Female' %}
+                                                                                <option value="1">Female</option>
+                                                                                <option value="2" selected>Male
+                                                                                </option>
+                                                                                <option value="3">Other</option>
+                                                                                {% else %}
+                                                                                <option value="1">Female</option>
+                                                                                <option value="2">Male</option>
+                                                                                <option value="3" selected>Other
+                                                                                </option>
+                                                                                {% endif %}
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col">
+                                                                            <label
+                                                                                class="form-label">Relationship</label>
+                                                                            <select name="relationship"
+                                                                                id="relationship{{beneficiary.DateofBirth}}{{beneficiary.PhoneNo}}"
+                                                                                class="form-select">
+                                                                                {% for relationship in relationship %}
+                                                                                <option value="{{relationship.Code}}">
+                                                                                    {{relationship.Description}}
+                                                                                </option>
+                                                                                {% endfor %}
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col">
+                                                                            <label for="phone"
+                                                                                class="form-label">Phone</label>
+                                                                            <input type="text" class="form-control mb-3"
+                                                                                name="phone"
+                                                                                value="{{beneficiary.PhoneNo}}">
+                                                                        </div>
+
+                                                                        <div class="col">
+                                                                            <label for="percentage"
+                                                                                class="form-label">Percentage</label>
+                                                                            <input type="text" class="form-control mb-3"
+                                                                                name="percentage"
+                                                                                value="{{beneficiary.Percentage}}">
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <button type="submit"
+                                                                        class="button-88 my-3 w-100">Submit <i
+                                                                            class="las la-arrow-right submit-icon"></i></button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <script>
+                                                    var relationship = '{{beneficiary.Relationship}}'
+                                                    $('#relationship{{beneficiary.DateofBirth}}{{beneficiary.PhoneNo}} option[value="' +
+                                                        relationship + '"]').prop('selected', true);
+                                                </script>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="profile">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th>Number</th>
+                                                <th>benefit type</th>
+                                                <th>Amount</th>
+                                                <th>Collected by</th>
+                                                <th>Date collected</th>
+                                                <th>Principal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for pension in new_pension %}
+                                            <tr>
+                                                <td>{{pension.No}}</td>
+                                                <td>{{pension.BenefitType}}</td>
+                                                <td>{{pension.Amount}}</td>
+                                                <td>{{pension.CollectedBy}}</td>
+                                                <td>{{pension.DateCollected}}</td>
+                                                <td>{{pension.Principal}}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Beneficiary
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm " action="{% url 'pension' %}" method="post" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="insert">
+                        <input type="hidden" name="BeneficiaryNo" value="">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control mb-3" name="firstName">
+
+                        <label for="middleName" class="form-label">Middle Name</label>
+                        <input type="text" class="form-control mb-3" name="middleName">
+
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control mb-3" name="lastName">
+
+                        <div class="row">
+                            <div class="col">
+                                <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control mb-3" name="dateOfBirth">
+                            </div>
+                            <div class="col">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select name="gender" class="form-select">
+                                    <option value="" selected disabled>--select--</option>
+                                    <option value="1">Female</option>
+                                    <option value="2">Male</option>
+                                    <option value="3">Other</option>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Relationship</label>
+                                <select name="relationship" class="form-select">
+                                    <option value="" selected disabled>--select--</option>
+                                    {% for relationship in relationship %}
+                                    <option value="{{relationship.Code}}">{{relationship.Description}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="text" class="form-control mb-3" name="phone">
+                            </div>
+
+                            <div class="col">
+                                <label for="percentage" class="form-label">Percentage</label>
+                                <input type="text" class="form-control mb-3" name="percentage">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

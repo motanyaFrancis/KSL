@@ -1,0 +1,433 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% load static %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+<style>
+    .form-label {
+        line-height: 1.5;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+</style>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item ">
+                        <a href="{% url 'leave' %}" class="breadcrumbs text-dark">
+                            <span class="brs">{{res.Status}} </span> Leave Requests
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item "><span class="breadcrumbs text-muted">
+                            {{res.Application_No}}
+                        </span></li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Status == "Open"  %}
+                    <button class="btn btn-primary me-md-2" type="button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#Attachment"><i class="las la-plus"></i>Upload Attachment</button>
+                    {% elif res.Status == "Released" %}
+                    <form action="{% url 'FnGenerateLeaveReport' res.Application_No %}" method="post"
+                        style="display:inline-block">
+                        {% csrf_token %}
+                        <button class="btn btn-primary" type="submit"> Preview Report</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="overview-content mt-4 row">
+            <div class="col-md-4">
+                <label class="custom-control" style="margin-left: -1.3rem;">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Leave Type: <span
+                            class="brs">{{res.Leave_Code}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/schedule.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Days Applied: <span
+                            class="brs">{{res.Days_Applied}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/b1.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Leave Days Balance: <span class="brs"
+                            id="petty_cash_amount">{{res.Leave_balance}} </span></span>
+
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body bg-white">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form action="{% url 'leave' %}" method="post">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="applicationNo" id="applicationNo"
+                                                value="{{res.Application_No}}">
+                                            <input type="hidden" name="dimension3" id="dimension3" value="">
+                                            <input type="hidden" name="myAction" id="myAction" value="modify">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Leave Period</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="{{res.Leave_Period}}" disabled>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label for="" class="form-label">Leave Type <span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="form-select" name="leaveType" id="leaveType"
+                                                        disabled>
+                                                        {% for type in leave %}
+                                                        <option value="{{type.Code}}"
+                                                            {% if type.Code == res.Leave_Code %}selected{% endif %}>
+                                                            {{type.Description}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Leave Start Date <span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="date" class="form-control" name="plannerStartDate"
+                                                        id="start_date" value="{{res.Start_Date}}" disabled>
+                                                </div>
+                                            </div>
+
+                                            <div class="row my-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Return same day <span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="form-select" id="isReturnSameDay"
+                                                        name="isReturnSameDay" disabled>
+                                                        {% if res.Return_same_day == True %}
+                                                        <option value="True" selected>Yes</option>
+                                                        <option value="False">No</option>
+                                                        {% else %}
+                                                        <option value="True">Yes</option>
+                                                        <option value="False" selected>No</option>
+                                                        {% endif %}
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Days Applied</label>
+                                                    <input type="number" class="form-control"
+                                                        value="{{res.Days_Applied}}" id="daysApplied" name="daysApplied"
+                                                        disabled>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Leave End Date</label>
+                                                    <input type="text" class="form-control" id="end_date"
+                                                        placeholder="{{res.End_Date}}" disabled>
+                                                </div>
+                                            </div>
+
+                                            <div class="row my-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Resumption Date</label>
+                                                    <input type="text" class="form-control" id="resumption_date"
+                                                        placeholder="{{res.Resumption_Date}}" disabled>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Application Date</label>
+                                                    <input type="text" class="form-control" id="application_date"
+                                                        placeholder="{{res.Application_Date}}" disabled>
+                                                </div>
+                                                {% if HOD_User == True %}
+                                                <div class="col-md-4">
+                                                    <label for="" class="form-label">Reliever <span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="form-select" name="directorReliever"
+                                                        id="directorReliever" disabled>
+                                                        {% for reliever in directorReliever %}
+                                                        <option value="{{reliever.No_}}"
+                                                            {% if reliever.No_ == res.Staff_No_Relievers %}selected{% endif %}>
+                                                            {{reliever.First_Name}}
+                                                            {{reliever.Last_Name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                            {% if res.Status == "Open" %}
+                                            <div class="col-md-12">
+                                                <button type="submit" class="button-88 my-3 w-100">Edit Leave
+                                                    ({{res.Application_No}}) <i
+                                                        class="las la-arrow-right submit-icon"></i></button>
+                                            </div>
+                                            {% endif %}
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">My
+                                    Attachments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="row m-2">
+                                {% for data in file %}
+                                <div class="col-lg-4 col-xl-3">
+                                    <div class="file-man-box">
+                                        {% if res.Status == 'Open' %}
+                                        <form action="{% url 'DeleteLeaveAttachment' data.No_  %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="docID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="tableID" value="{{data.Table_ID}}">
+                                            <button class="file-close" id="file-close"><i
+                                                    class="fa fa-times-circle"></i></button>
+                                        </form>
+                                        {% endif %}
+                                        <div class="file-img-box"><img src="{%  static 'img/logo/logo.jpeg' %}"
+                                                alt="icon">
+                                        </div>
+                                        <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                            <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                            <button class="file-download mx-1"><i
+                                                    class="fa fa-download text-success"></i></button>
+                                        </form>
+                                        <div class="file-man-title">
+                                            <h5 class="mb-0 text-overflow">
+                                                {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <img src="{% static 'icons/empty-box.png' %}" class="img-fluid" height="100" width="100"
+                                    alt="">
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row py-3">
+            <div class="col-md-12">
+                {% if res.Rejected_By_Approver == True and res.Status == 'Open' %}
+                <div class="row my-2 py-3">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    Rejection Comments
+                                </h4>
+                                <div class="row">
+                                    <div class="chat-history">
+                                        <ul class="m-b-0">
+                                            {% for comment in Comments %}
+                                            <li class="clearfix">
+                                                <div class="message-data">
+                                                    <span class="message-data-time">{{comment.User_ID}}</span>
+                                                </div>
+                                                <div class="message my-message">{{comment.Comment}}</div>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% if res.Status == 'Open' %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'LeaveApprove' res.Application_No %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="applicationNo" value="{{res.Application_No}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif res.Status == 'Pending Approval' %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'LeaveCancel' res.Application_No %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="applicationNo" value="{{res.Application_No}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Cancel Request For
+                            Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if res.Status == 'Pending Approval' %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th id="long">Entry No.</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}} </td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $(document).ready(function () {
+                                            $("#ModifiedDate{{Approvers.Entry_No_}}").empty().append(moment(
+                                                    '{{Approvers.Last_Date_Time_Modified}}', "YYYY-MM-DD")
+                                                .format(
+                                                    'Do MMM YYYY'));
+                                        })
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Modal -->
+    <div class=" modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel"><i class="las la-cloud-upload-alt"></i> Upload
+                        Attachment</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'LeaveDetail' res.Application_No %}" method="post"
+                        enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class=" mb-3">
+                            <label class="form-label">Attachments</label>
+                            <input class="form-control" name="attachment" type="file" multiple>
+                        </div>
+                        <button type="submit" class="btn btn btn-primary my-3 leave_submit w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<script>
+    $(document).ready(function () {
+        var documentStatus = '{{res.Status}}';
+        var isReturnSameDay = '{{res.Return_same_day}}';
+        var daysApplied = '{{res.Days_Applied}}';
+
+        if (documentStatus === 'Open') {
+            $('#leaveType').prop('disabled', false);
+            $('#start_date').prop('disabled', false);
+            $('#isReturnSameDay').prop('disabled', false);
+            $('#directorReliever').prop('disabled', false);
+            if (isReturnSameDay === "False") {
+                $('#daysApplied').prop('disabled', false);
+            }
+        }
+
+        $('#isReturnSameDay').on('change', function (e) {
+            e.preventDefault();
+            var Code = $("#isReturnSameDay").val();
+            if (Code == 'True') {
+                $('#daysApplied').prop('disabled', true);
+                $('#daysApplied').val(1);
+            } else {
+                $('#daysApplied').prop('disabled', false);
+                $('#daysApplied').val(daysApplied);
+            }
+        });
+
+        $("#approveBtn").click(function () {
+            $("#approvalForm").toggle(500)
+        })
+        $("#application_date").attr("placeholder", moment(
+            '{{res.Application_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#resumption_date").attr("placeholder", moment(
+            '{{res.Resumption_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#planner_start_date").attr("placeholder", moment(
+            '{{res.Planner_Start_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#end_date").attr("placeholder", moment(
+            '{{res.End_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+    })
+</script>
+{% endblock %}

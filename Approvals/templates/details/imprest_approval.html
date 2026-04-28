@@ -1,0 +1,79 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Imprest Number</label>
+                <input type="text" class="form-control" placeholder="{{data.No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Date Inserted</label>
+                <input type="text" class="form-control" placeholder="{{data.Date}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Account Name</label>
+                <input type="text" class="form-control" placeholder="{{data.Account_Name}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Account No</label>
+                <input type="text" class="form-control" placeholder="{{data.Account_No_}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <input type="text" class="form-control" placeholder="{{data.Status}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Travel Type</label>
+                <input type="text" class="form-control" placeholder="{{data.Travel_Type}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Imprest Amount</label>
+                <input type="text" class="form-control" placeholder="{{data.Imprest_Amount}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Payment Due Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Due_Date}}" readonly>
+            </div>
+            <div class="col-12">
+                <label for="inputAddress" class="form-label">purpose</label>
+                <textarea class="form-control" placeholder="{{data.Payment_Narration}}" rows="3" readonly></textarea>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card" id="d-card">
+            <h4 class="mt-2 mx-2 text-dark">Imprest Lines</h4>
+            <div class="card-body">
+                <table id="example" class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                    style="width:100%">
+                    <thead>
+                        <tr id="tops">
+                            <th id="long">Destination</th>
+                            <th>Travel Date</th>
+                            <th>Return Date</th>
+                            <th>No of Days</th>
+                            <th>Daily Rate</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in ImpLine %}
+                        <tr>
+                            <td>{{res.Destination}}</td>
+                            <td>{{res.Date_of_Project}}</td>
+                            <td>{{res.Date_of_Completion}}</td>
+                            <td>{{res.No_of_Days}}</td>
+                            <td>{{res.Daily_Rate}}</td>
+                            <td>{{res.Quantity}}</td>
+                            <td>{{res.Amount}}</td>
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+P9
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Leave Reports
+                    </h1>
+                    <!-- HTML -->
+                    <div id="pdfContainerWrapper">
+                        <iframe id="pdfContainer" class="my-3" src="" width="100%" height="600"></iframe>
+                        <button id="closePdfButton">&#10006;</button>
+                    </div>
+
+                    <div class="money-spinner mx-auto text-center" id="header-spinner" style="display: none">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                            alt="Loading Gif" style="height: 150px;" class="img-fluid">
+                    </div>
+                    <span class="loading my-3" id="loading" style="display: none;">
+                        <div class="dot dot1"></div>
+                        <div class="dot dot2"></div>
+                        <div class="dot dot3"></div>
+                        <span class="text-dark">loading..</span>
+                    </span>
+                    <form class="d-flex" method="post" id="myForm" novalidate>
+                        {% csrf_token %}
+                        <div class="row w-100 gx-2">
+                            <div class="col-md-12">
+                                <select class="form-select" id="document_type" name="document_type" required>
+                                    <option selected disabled value="0">--Report Type--</option>
+                                    <option value="1">Leave Statement Report</option>
+                                    <option value="2">Normal Reports</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12 mt-2" id="documentIDRow" style="display: none;">
+                                <select class="form-select" name="documentID" id="documentID" disabled>
+                                    <option selected disabled value="0">--Select Leave Document--</option>
+                                    {% for leave in approvedLeave %}
+                                    <option value="{{leave.Application_No}}">{{leave.Application_No}} - ( <span
+                                            class="text-success">{{leave.Start_Date}} -
+                                            {{leave.Resumption_Date}}</span> )
+                                    </option>
+                                    {% empty %}
+                                    <option disabled value="0">You have not taken any leave</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="w-100 button-88 mt-4" id="submit-button">
+                                    Preview Report
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<script>
+    $(document).ready(function () {
+        $('#document_type').on('change', function () {
+            if (this.value == '1') {
+                $('#documentIDRow').hide(500);
+                $('#documentID').prop('disabled', true);
+            } else if (this.value == '2') {
+                $('#documentIDRow').show(800);
+                $('#documentID').prop('disabled', false);
+            } else {
+                $('#documentIDRow').hide(500);
+                $('#documentID').prop('disabled', true);
+            }
+        });
+
+        const $loading = $('#loading');
+        const $header_spinner = $('#header-spinner');
+
+        $('#myForm').submit(function (event) {
+            event.preventDefault();
+            $loading.show(200);
+            $header_spinner.show(200);
+            var formData = $(this).serialize();
+            $.ajax({
+                url: '/selfservice/LeaveReport',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    $loading.hide();
+                    $header_spinner.hide();
+                    var fileData = 'data:application/pdf;base64,' + response.pdf;
+
+                    $('#pdfContainer').attr('src', fileData);
+                    $('#pdfContainerWrapper').show();
+                },
+                error: function (xhr, status, error) {
+                    console.log(error);
+                    $loading.hide();
+                    $header_spinner.hide();
+                }
+            });
+        });
+        $('#closePdfButton').click(function () {
+            $('#pdfContainerWrapper').hide(500);
+            $('#document_type option[value="0"]').prop('selected', true);
+            $('#documentID option[value="0"]').prop('selected', true);
+        });
+    });
+</script>
+{% endblock %}

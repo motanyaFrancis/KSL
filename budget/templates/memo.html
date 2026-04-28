@@ -1,0 +1,228 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+BUDGET MEMO
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 35rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Budget Memo
+                        <span>
+                            <button type="submit" class="button-87" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdrop" style="float: right;"> <i
+                                    class="las la-plus text-white"></i> New Budget Memo
+                            </button>
+                        </span>
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link" data-bs-toggle="tab">Open
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{new_memo|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#pending" class="nav-link" data-bs-toggle="tab">Pending Approval
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{pending_memo|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#profile" class="nav-link active" data-bs-toggle="tab">Approved
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{released|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Code</th>
+                                                <th>Addressed To </th>
+                                                <th>From</th>
+                                                <th>SubJect</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for memo in new_memo %}
+                                            <tr>
+                                                <td>{{memo.No}}</td>
+                                                <td>{{memo.AddressedTo}}</td>
+                                                <td>{{memo.Fromdescription}}</td>
+                                                <td>{{memo.SubJect}}</td>
+                                                <td>
+                                                    <a href="/selfservice/BudgetMemo/{{memo.No}}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade show active" id="profile">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Code</th>
+                                                <th>Addressed To </th>
+                                                <th>From</th>
+                                                <th>SubJect</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for memo in released %}
+                                            <tr>
+                                                <td>{{memo.No}}</td>
+                                                <td>{{memo.AddressedTo}}</td>
+                                                <td>{{memo.Fromdescription}}</td>
+                                                <td>{{memo.SubJect}}</td>
+                                                <td>
+                                                    <a href="/selfservice/BudgetMemo/{{memo.No}}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pending">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th id="long">Code</th>
+                                                <th>Addressed To </th>
+                                                <th>From</th>
+                                                <th>SubJect</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for pending in pending_memo %}
+                                            <tr>
+                                                <td>{{memo.No}}</td>
+                                                <td>{{memo.AddressedTo}}</td>
+                                                <td>{{memo.Fromdescription}}</td>
+                                                <td>{{memo.SubJect}}</td>
+                                                <td>
+                                                    <a href="/selfservice/BudgetMemo/{{memo.No}}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Budget Memo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" id="promotionForm" action="{% url 'BudgetMemo' %}" method="POST" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="budgetMemoNo" value="">
+                        <input type="hidden" name="myAction" value="insert">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="form-label">Addressed To</label>
+                                <input type="text" name="addressed_to" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Addressed Through</label>
+                                <select name="users" class="form-select" id="users">
+                                    <option value="0" selected disabled>--select--</option>
+                                    {% for user in users %}
+                                    <option value="{{user.User_ID}}">{{user.User_ID}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">From</label>
+                                <input type="text" name="from_employee" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <label class="form-label">Subject</label>
+                                    <input type="text" name="subject" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label for="purpose" class="form-label">Description </label>
+                                <textarea class="form-control" name="description" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col-md-4">
+                                <input class="form-check-input" type="checkbox" name="employees" value="True">
+                                <label class="form-check-label mt-1">Employees</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input class="form-check-input" type="checkbox" name="boardMembers" value="True">
+                                <label class="form-check-label mt-1">Board Members</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input class="form-check-input" type="checkbox" name="others" value="True">
+                                <label class="form-check-label mt-1">Others</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

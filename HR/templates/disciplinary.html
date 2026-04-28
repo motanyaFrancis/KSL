@@ -1,0 +1,117 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+Disciplinary
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 5rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Disciplinary Cases
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link active" data-bs-toggle="tab">Open Cases
+                                    <span class="ml-1 badge rounded-pill">
+                                        {{res|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <th>Disciplinary No.</th>
+                                            <th>EMail Subject</th>
+                                            <th>Employee Name</th>
+                                            <th>Gender</th>
+                                            <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for res in res %}
+                                            <tr>
+                                                <td>{{res.DisciplinaryNos}}</td>
+                                                <td>{{res.EMailSubject}}</td>
+                                                <td>{{res.EmployeeName}}</td>
+                                                <td>{{res.Gender}}</td>
+                                                <td>
+                                                    <a href="/selfservice/DisciplineDetails/{{res.DisciplinaryNos}}"
+                                                        class="btn btn-success btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="far fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Raise Purchase Request
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm " action="{% url 'purchase' %}" method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="requisitionNo" value="">
+                                    <input type="hidden" name="myAction" value="insert">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="" class="form-label">Order Date <span
+                                            class="text-danger">*</span></label>
+                                    <input type="date" name="orderDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="" class="form-label">Expected Receipt Date <span
+                                            class="text-danger">*</span></label>
+                                    <input type="date" name="receiptDate" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="" class="form-label">Reason for Purchase </label>
+                                <textarea class="form-control" name="reason" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Request Number</label>
+                <input type="text" class="form-control" placeholder="{{data.No_}}" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Posting Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Posting_Date}}" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Document Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Document_Date}}" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Employee Name</label>
+                <input type="text" class="form-control" placeholder="{{data.Employee_Name}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Reason Description</label>
+                <textarea class="form-control" placeholder="{{data.Reason_Description}}" readonly></textarea>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card" id="d-card">
+            <h4 class="mt-2 mx-2 text-dark">Store Request Lines</h4>
+            <div class="card-body">
+                <table id="example" class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                    style="width:100%">
+                    <thead>
+                        <tr id="tops">
+                            <th id="long">Item No</th>
+                            <th>Description</th>
+                            <th>Location Code</th>
+                            <th>Unit of Measure</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in StoreLines %}
+                        <tr>
+                            <td>{{res.No_}}</td>
+                            <td>{{res.Description}}</td>
+                            <td>{{res.Location_Code}}</td>
+                            <td>{{res.Unit_of_Measure}}</td>
+                            <td>{{res.Quantity}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

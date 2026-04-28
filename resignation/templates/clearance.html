@@ -1,0 +1,1249 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+RESIGNATION and CLEARANCE
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 20rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="card data-card">
+            <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                    class="img-fluid">
+                Exit and Clearance
+            </h1>
+            <style>
+                /* Hide all steps by default: */
+                .tab {
+                    display: none;
+                }
+
+                /* Make circles that indicate the steps of the form: */
+                .step {
+                    height: 15px;
+                    width: 15px;
+                    margin: 0 2px;
+                    background-color: #bbbbbb;
+                    border: none;
+                    border-radius: 50%;
+                    display: inline-block;
+                    opacity: 0.5;
+                }
+
+                .step.active {
+                    opacity: 1;
+                }
+
+                #submitBtn {
+                    display: none;
+                }
+
+                /* Mark the steps that are finished and valid: */
+                .step.finish {
+                    background-color: #04AA6D;
+                }
+            </style>
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="accordion" class="accordion-style">
+                        <div class="card mb-3">
+                            <div class="card-header" id="headingOne">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        Details
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseOne" class="collapse" aria-labelledby="headingOne"
+                                data-bs-parent="#accordion">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <form class="row g-3">
+                                                <div class="col-4">
+                                                    <label for="inputAddress" class="form-label">Clearance ID</label>
+                                                    <input type="text" id="clearance_id" class="form-control" readonly>
+                                                </div>
+                                                <!-- <div class="col-md-4">
+                                                    <label class="form-label">Date Inserted</label>
+                                                    <input type="text" id="date_inserted" class="form-control" readonly>
+                                                </div> -->
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Employee Name</label>
+                                                    <input type="text" id="employee_name" class="form-control" readonly>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Clearance Form Submitted</label>
+                                                    <input type="text" id="FormSubmitted" class="form-control" readonly>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <label class="form-label">Clearance Status</label>
+                                                    <input type="text" id="clear_status" class="form-control" readonly>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-header" id="headingTwo">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-link" id="collapseBtnTwo" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo" aria-expanded="false"
+                                        aria-controls="collapseTwo">Clearance Form</button>
+                                </h5>
+                            </div>
+                            <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo"
+                                data-bs-parent="#accordion">
+                                <div class="card-body">
+                                    <div class="money-spinner mx-auto text-center" id="header-spinner"
+                                        style="display: none">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                                            alt="Loading Gif" style="height: 200px;" class="img-fluid">
+                                    </div>
+                                    <form class="myForm" method="post" novalidate id="clearanceForm">
+                                        <div class="tab">
+                                            <div class="border border-success rounded p-3">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="myAction" id="myAction" value="insert">
+                                                <input type="hidden" name="exitNo" id="exitNo" value="">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">What is your primary reason for
+                                                            leaving?</label>
+                                                        <select class="form-select" name="natureOfSeparation"
+                                                            id="natureOfSeparation" required>
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">Resignation</option>
+                                                            <option value="2">Retirement</option>
+                                                            <option value="3">Dismissal/Termination</option>
+                                                            <option value="4">Death</option>
+                                                            <option value="5">Other</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Overall, how satisfied are you with
+                                                            LBDA as an
+                                                            employer?</label>
+                                                        <select class="form-select"
+                                                            name="satisfactionWithCurrentEmployer"
+                                                            id="satisfactionWithCurrentEmployer" required>
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">Very dissatisfied</option>
+                                                            <option value="2">Somehow dissatisfied</option>
+                                                            <option value="3">Somehow satisfied</option>
+                                                            <option value="4">Very satisfied</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3" style="display: none;" id="reasonForLeavingRow">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Other reason for
+                                                            leaving?</label>
+                                                        <textarea class="form-control" name="reasonForLeaving"
+                                                            id="reasonForLeaving" disabled rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">Do you think LBDA implements its
+                                                            policies fairly and
+                                                            equitably?</label>
+                                                        <select class="form-select" name="fairandEqualPolicy"
+                                                            id="fairandEqualPolicy">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="True">True</option>
+                                                            <option value="False">False</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">Please explain your relationship with
+                                                            your supervisor?</label>
+                                                        <input type="text" class="form-control"
+                                                            name="relationshipWithSupervisor"
+                                                            id="relationshipWithSupervisor">
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">How do you describe the working
+                                                            relationship with your
+                                                            supervisor?</label>
+                                                        <select class="form-select" name="satisfactionWithSupervisor"
+                                                            id="satisfactionWithSupervisor" required>
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">Very dissatisfied</option>
+                                                            <option value="2">Somehow dissatisfied</option>
+                                                            <option value="3">Somehow satisfied</option>
+                                                            <option value="4">Very satisfied</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab">
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row my-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">How would you describe the working
+                                                            conditions/environment?</label>
+                                                        <select class="form-select" name="workingConditions"
+                                                            id="workingConditions" required>
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">Very dissatisfied</option>
+                                                            <option value="2">Somehow dissatisfied</option>
+                                                            <option value="3">Somehow satisfied</option>
+                                                            <option value="4">Very satisfied</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Explain working environment</label>
+                                                        <input type="text" class="form-control"
+                                                            name="workingEnvironment" id="workingEnvironment">
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">What would you say of the way
+                                                            your performance was
+                                                            measured and the feedback to you of your performance
+                                                            results?</label>
+                                                        <textarea class="form-control" name="feedbackOnPerformance"
+                                                            id="feedbackOnPerformance" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">How well do you think the appraisal
+                                                            system worked for
+                                                            you?</label>
+                                                        <input type="text" class="form-control"
+                                                            name="appraisalSystemWorked" id="appraisalSystemWorked">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">What did you like most about
+                                                            LBDA?</label>
+                                                        <input type="text" class="form-control" name="whatYouLiked"
+                                                            id="whatYouLiked">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row my-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">What did you like least about
+                                                            LBDA?</label>
+                                                        <input type="text" class="form-control" name="whatYouDisliked"
+                                                            id="whatYouDisliked">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">How would you describe the culture and
+                                                            feel of the
+                                                            authority?</label>
+                                                        <input type="text" class="form-control" name="culture_and_feel"
+                                                            id="culture_and_feel">
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">If you could change anything
+                                                            about how LBDA operates,
+                                                            what would it be?</label>
+                                                        <textarea class="form-control" name="whatToChange" rows="3"
+                                                            id="whatToChange"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">Were there LBDA policies or procedures
+                                                            that made your work
+                                                            more difficult?</label>
+                                                        <select class="form-select" name="policesMakingWorkDifficult"
+                                                            id="policesMakingWorkDifficult">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="True">True</option>
+                                                            <option value="False">False</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab">
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Are there any specific reasons
+                                                            in terms of processes,
+                                                            procedures, and systems that led to your decision to resign
+                                                            or that you feel are
+                                                            detrimental to a satisfactory working relationship?</label>
+                                                        <select class="form-select" id="specificReasons">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">yes</option>
+                                                            <option value="2">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3" id="factorsDetrimentalToRelationsRow"
+                                                    style="display: none;">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Explain any specific reasons in
+                                                            terms of processes,
+                                                            procedures, and systems that led to your decision to resign
+                                                            or that you feel are
+                                                            detrimental to a satisfactory working relationship?</label>
+                                                        <textarea class="form-control"
+                                                            name="factorsDetrimentalToRelations"
+                                                            id="factorsDetrimentalToRelations" disabled
+                                                            rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3" id="suggestionsToImproveRow"
+                                                    style="display: none;">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Suggestions To Improve</label>
+                                                        <textarea class="form-control" name="suggestionsToImprove"
+                                                            id="suggestionsToImprove" disabled rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Are there any specific
+                                                            organization, department, human
+                                                            resource practices, or working conditions that you feel are
+                                                            particularly beneficial
+                                                            to and supportive of an effective working relationship that
+                                                            should be
+                                                            maintained?</label>
+                                                        <select class="form-select" id="specificPractices">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">yes</option>
+                                                            <option value="2">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3" id="beneficialConditionsRow"
+                                                    style="display: none;">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">What are they?</label>
+                                                        <textarea class="form-control" name="beneficialConditions"
+                                                            id="beneficialConditions" disabled rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">How would you describe communication:
+                                                            throughout the
+                                                            authority?</label>
+                                                        <input type="text" class="form-control"
+                                                            name="organizationalThroughout"
+                                                            id="organizationalThroughout">
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">How would you describe
+                                                            communication: between managers
+                                                            & staff?</label>
+                                                        <textarea class="form-control"
+                                                            name="describeORganizationManagers"
+                                                            id="describeORganizationManagers" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">How would you describe
+                                                            communication: between
+                                                            departments?</label>
+                                                        <textarea class="form-control"
+                                                            name="btwDepartmentsCommunications"
+                                                            id="btwDepartmentsCommunications" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">How would you describe
+                                                            communication: within your
+                                                            department?</label>
+                                                        <textarea class="form-control"
+                                                            name="withinDepartmentCommunications"
+                                                            id="withinDepartmentCommunications" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab">
+                                            <div class="border border-success rounded p-3 mt-3">
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">What could LBDA have done to
+                                                            encourage you to stay on
+                                                            the job?</label>
+                                                        <textarea class="form-control" name="actionToStay"
+                                                            id="actionToStay" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">What does your new employer
+                                                            offer that LBDA is not
+                                                            offering? (if leaving for employment)</label>
+                                                        <textarea class="form-control" name="newOfferNotIncurrent"
+                                                            id="newOfferNotIncurrent" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label class="form-label">If LBDA was to offer you the same,
+                                                            would you stay?</label>
+                                                        <select class="form-select" name="stayIfOffered"
+                                                            id="stayIfOffered">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="True">Yes</option>
+                                                            <option value="False">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3">
+                                                    <div class="col-md-12 my-3">
+                                                        <label class="form-label">Would you recommend employment by this
+                                                            organization to a
+                                                            friend?</label>
+                                                        <select class="form-select" name="recommendToAFriend"
+                                                            id="recommendToAFriend">
+                                                            <option selected disabled value="0">--Select--</option>
+                                                            <option value="1">Yes</option>
+                                                            <option value="2">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row my-3" id="explanationForNotRecommendingRow"
+                                                    style="display: none;">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Explanation For Not
+                                                            Recommending</label>
+                                                        <textarea class="form-control"
+                                                            name="explanationForNotRecommending"
+                                                            id="explanationForNotRecommending" rows="3"
+                                                            disabled></textarea>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row my-3">
+                                                    <div class="col-md-12">
+                                                        <label for="" class="form-label">Any Other Comment</label>
+                                                        <textarea class="form-control" name="any_otherComment"
+                                                            id="any_otherComment" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div style="overflow:auto;" class="my-3">
+                                            <div style="float:right;">
+                                                <button type="button" id="prevBtn" class="btn btn-warning"
+                                                    onclick="nextPrev(-1)">Previous</button>
+                                                <button type="button" id="nextBtn" class="btn btn-successs"
+                                                    onclick="nextPrev(1)">Next</button>
+                                                <button type="submit" class="button-87 my-3" id="submitBtn"
+                                                    style="display:none;">Submit <i
+                                                        class="las la-arrow-right submit-icon"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Circles which indicates the steps of the form: -->
+                                        <div style="text-align:center;margin-top:40px;">
+                                            <span class="step"></span>
+                                            <span class="step"></span>
+                                            <span class="step"></span>
+                                            <span class="step"></span>
+                                        </div>
+                                    </form>
+                                    <div class="p-2 my-3" id="approvalDiv" style="display: none;">
+                                        <h5 class="my-2">Document Approvers <span
+                                                class="headerId text-small text-success"></span>
+                                        </h5>
+                                        <table id="approvers_table"
+                                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                            style="width:100%">
+                                            <thead>
+                                                <tr id="tops">
+                                                    <th id="long">Entry No.</th>
+                                                    <th>Name</th>
+                                                    <th>Sequence</th>
+                                                    <th>Status</th>
+                                                    <th>Modified By</th>
+                                                    <th>Modified Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="card mb-3">
+                            <div class="card-header" id="headingFour">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-link collapsed" id="collapseBtnThree"
+                                        data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false"
+                                        aria-controls="collapseFour">Exit Form</button>
+                                </h5>
+                            </div>
+                            <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#accordion">
+                                <div class="row m-2">
+                                    <form class="myForm" id="exitForm" method="post" novalidate>
+                                        {% csrf_token %}
+                                        <div class="money-spinner mx-auto text-center" id="exit-spinner"
+                                            style="display: none">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+                                                alt="Loading Gif" style="height: 200px;" class="img-fluid">
+                                        </div>
+                                        <div class="mb-2">
+                                            <input type="hidden" name="myAction" id="exitmyAction" value="insert">
+                                            <div class="row my-3">
+                                                <div class="col-md-12">
+                                                    <label for="" class="form-label">Remarks<span
+                                                            class="text-danger">*</span></label>
+                                                    <textarea class="form-control" name="remarks" id="remarks" rows="3"
+                                                        required></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="button-88 w-100">Submit Clearance Remarks<i
+                                                class="las la-arrow-right submit-icon"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <div class="money-spinner mx-auto text-center" id="approve-spinner" style="display: none">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif" alt="Loading Gif"
+                    style="height: 200px;" class="img-fluid">
+            </div>
+            <form id="approvalForm" method="post" style="display: none;">
+
+                {% csrf_token %}
+                <input type="hidden" name="" id="sendMyaction" value="send">
+                <button type="submit" class="button-88 my-3 ml-3">Send For Approval <i
+                        class="las la-arrow-right submit-icon"></i></button>
+            </form>
+            <form id="CancelApprovalForm" method="post" style="display: none;">
+                {% csrf_token %}
+                <input type="hidden" name="" id="cancelMyaction" value="cancel">
+                <button type="submit" class="button-88 my-3 ml-3">Cancel Request For Approval <i
+                        class="las la-arrow-right submit-icon"></i></button>
+            </form>
+
+
+        </div>
+    </div>
+</section>
+<script>
+    var headerStatus = 'New'
+    var headerCode = '0'
+    const $approvalForm = $('#approvalForm');
+    const $CancelApprovalForm = $('#CancelApprovalForm');
+    const $approvalDiv = $('#approvalDiv');
+    const $headerForm = $('#clearanceForm');
+    const $exitForm = $('#exitForm');
+    $(document).ready(function () {
+
+        $('#recommendToAFriend').on('change', function () {
+            if ($(this).val() == '2') {
+                $('#explanationForNotRecommendingRow').show(800);
+                $('#explanationForNotRecommending').prop('disabled', false);
+            } else {
+                $('#explanationForNotRecommendingRow').hide(500);
+                $('#explanationForNotRecommending').prop('disabled', true);
+            }
+        });
+        $('#specificReasons').on('change', function () {
+            if ($(this).val() == '1') {
+                $('#factorsDetrimentalToRelationsRow').show(800);
+                $('#factorsDetrimentalToRelations').prop('disabled', false);
+                $('#suggestionsToImproveRow').show(1000);
+                $('#suggestionsToImprove').prop('disabled', false);
+            } else {
+                $('#factorsDetrimentalToRelationsRow').hide(500);
+                $('#factorsDetrimentalToRelations').prop('disabled', true);
+                $('#suggestionsToImproveRow').hide(700);
+                $('#suggestionsToImprove').prop('disabled', true);
+            }
+        });
+        $('#specificPractices').on('change', function () {
+            if ($(this).val() == '1') {
+                $('#beneficialConditionsRow').show(800);
+                $('#beneficialConditions').prop('disabled', false);
+            } else {
+                $('#beneficialConditionsRow').hide(500);
+                $('#beneficialConditions').prop('disabled', true);
+            }
+        });
+        $('#natureOfSeparation').on('change', function () {
+            if ($(this).val() == '5') {
+                $('#reasonForLeavingRow').show(800);
+                $('#reasonForLeaving').prop('disabled', false);
+            } else {
+                $('#reasonForLeavingRow').hide(500);
+                $('#reasonForLeaving').prop('disabled', true);
+            }
+        });
+
+        Clearance_Data();
+
+        function Clearance_Data() {
+            $.ajax({
+                url: "/selfservice/QyHrmExitHeader/",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    headerStatus = data['Status']
+                    headerCode = data['ExitClearanceNo']
+
+                    $("#date_inserted").attr("placeholder", moment(
+                        data['CreatedAt'], "YYYY-MM-DD").format(
+                        'Do MMM YYYY')).val("").focus().blur();
+                    $("#clearance_id").attr("placeholder", data['ExitClearanceNo']).val("").focus()
+                        .blur();
+                    $("#employee_name").attr("placeholder", data['EmployeeName']).val("").focus()
+                        .blur();
+
+                    $("#FormSubmitted").attr("placeholder", data['FormSubmitted']).val("").focus()
+                        .blur();
+                    $("#clear_status").attr("placeholder", data['Status']).val("").focus()
+                        .blur();
+
+                    //input one
+                    if (data['NatureOfSeparation'] === 'Resignation') {
+                        $('#natureOfSeparation option[value="1"]').prop('selected', true);
+                    } else if (data['NatureOfSeparation'] === 'Retirement') {
+                        $('#natureOfSeparation option[value="2"]').prop('selected', true);
+                    } else if (data['NatureOfSeparation'] === 'Dismissal/Termination') {
+                        $('#natureOfSeparation option[value="3"]').prop('selected', true);
+                    } else if (data['NatureOfSeparation'] === 'Death') {
+                        $('#natureOfSeparation option[value="4"]').prop('selected', true);
+                    } else if (data['NatureOfSeparation'] === 'Other') {
+                        $('#natureOfSeparation option[value="5"]').prop('selected', true);
+                        $('#reasonForLeavingRow').show();
+                        $('#reasonForLeaving').val(data['ReasonForLeavingOther']);
+                    } else {
+                        $('#natureOfSeparation option[value="0"]').prop('selected', true);
+                    }
+
+                    //input two
+                    if (data['SatisfactionWithCurrentEmp'] === 'VERY DISSATISFIED') {
+                        $('#satisfactionWithCurrentEmployer option[value="1"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionWithCurrentEmp'] === 'SOMEHOW DISATISFIED') {
+                        $('#satisfactionWithCurrentEmployer option[value="2"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionWithCurrentEmp'] === 'NEUTRAL') {
+                        $('#satisfactionWithCurrentEmployer option[value="3"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionWithCurrentEmp'] === 'SOMEHOW SATISFIED') {
+                        $('#satisfactionWithCurrentEmployer option[value="4"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionWithCurrentEmp'] === 'VERY SATISFIED') {
+                        $('#satisfactionWithCurrentEmployer option[value="5"]').prop('selected',
+                            true);
+                    } else {
+                        $('#satisfactionWithCurrentEmployer option[value="0"]').prop('selected',
+                            true);
+                    }
+
+                    //input four
+                    if (data['PolicyImplementation'] === true) {
+                        $('#fairandEqualPolicy option[value="True"]').prop('selected',
+                            true);
+                    } else if (data['PolicyImplementation'] === false) {
+                        $('#fairandEqualPolicy option[value="False"]').prop('selected',
+                            true);
+                    } else {
+                        $('#satisfactionWithCurrentEmployer option[value="0"]').prop('selected',
+                            true);
+                    }
+
+                    //input 5
+                    $('#relationshipWithSupervisor').val(data['ExplainRelationshipWithSup']);
+
+                    //input 6 
+
+                    if (data['SatisfactionwithSupervisor'] === 'VERY DISSATISFIED') {
+                        $('#satisfactionWithSupervisor option[value="1"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionwithSupervisor'] === 'SOMEHOW DISATISFIED') {
+                        $('#satisfactionWithSupervisor option[value="2"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionwithSupervisor'] === 'NEUTRAL') {
+                        $('#satisfactionWithSupervisor option[value="3"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionwithSupervisor'] === 'SOMEHOW SATISFIED') {
+                        $('#satisfactionWithSupervisor option[value="4"]').prop('selected',
+                            true);
+                    } else if (data['SatisfactionwithSupervisor'] === 'VERY SATISFIED') {
+                        $('#satisfactionWithSupervisor option[value="5"]').prop('selected',
+                            true);
+                    } else {
+                        $('#satisfactionWithSupervisor option[value="0"]').prop('selected',
+                            true);
+                    }
+
+                    // input 7 
+                    if (data['WorkingConditions'] === 'VERY DISSATISFIED') {
+                        $('#workingConditions option[value="1"]').prop('selected',
+                            true);
+                    } else if (data['WorkingConditions'] === 'SOMEHOW DISATISFIED') {
+                        $('#workingConditions option[value="2"]').prop('selected',
+                            true);
+                    } else if (data['WorkingConditions'] === 'NEUTRAL') {
+                        $('#workingConditions option[value="3"]').prop('selected',
+                            true);
+                    } else if (data['WorkingConditions'] === 'SOMEHOW SATISFIED') {
+                        $('#workingConditions option[value="4"]').prop('selected',
+                            true);
+                    } else if (data['WorkingConditions'] === 'VERY SATISFIED') {
+                        $('#workingConditions option[value="5"]').prop('selected',
+                            true);
+                    } else {
+                        $('#workingConditions option[value="0"]').prop('selected',
+                            true);
+                    }
+                    // input 8
+                    $('#workingEnvironment').val(data['ExplainWorkingEnvironment']);
+
+                    // input 9 
+                    $('#feedbackOnPerformance').val(data['FeedbackonPerformance']);
+
+                    // input 10 
+                    $('#appraisalSystemWorked').val(data['AppraisalSystemWorked']);
+
+                    // input 11
+                    $('#whatYouLiked').val(data['WhatyouLiked']);
+
+                    // input 12
+                    $('#whatYouDisliked').val(data['WhatyouDislike']);
+                    // input 13
+
+                    $('#culture_and_feel').val(data['CultureandFeel']);
+
+                    // input 14
+                    $('#whatToChange').val(data['WhatyouWouldChange']);
+
+                    //input 15
+                    if (data['PoliciesMakingworkDificult'] === true) {
+                        $('#policesMakingWorkDifficult option[value="True"]').prop('selected',
+                            true);
+                    } else if (data['PoliciesMakingworkDificult'] === false) {
+                        $('#policesMakingWorkDifficult option[value="False"]').prop('selected',
+                            true);
+                    } else {
+                        $('#policesMakingWorkDifficult option[value="0"]').prop('selected',
+                            true);
+                    }
+                    //input 16
+                    if (data['FactorsDetrimentaltoRelatio'] != '') {
+                        $('#specificReasons option[value="1"]').prop('selected',
+                            true);
+                        $('#factorsDetrimentalToRelations').val(data[
+                            'FactorsDetrimentaltoRelatio']);
+                        $('#factorsDetrimentalToRelationsRow').show();
+                        $('#suggestionsToImprove').val(data[
+                            'SuggestionstoImprove']);
+                        $('#suggestionsToImproveRow').show();
+                    } else {
+                        $('#specificReasons option[value="2"]').prop('selected',
+                            true);
+                    }
+                    //input 17
+                    if (data['BeneficialConditions'] != '') {
+                        $('#specificPractices option[value="1"]').prop('selected',
+                            true);
+                        $('#beneficialConditions').val(data[
+                            'BeneficialConditions']);
+                        $('#beneficialConditionsRow').show();
+                    } else {
+                        $('#specificPractices option[value="2"]').prop('selected',
+                            true);
+                    }
+
+                    // input 18
+                    $('#organizationalThroughout').val(data['DescribeOrganizationThrought']);
+
+                    // input 19
+                    $('#describeORganizationManagers').val(data['DescribeOrganizationManagers']);
+                    // input 20
+
+                    $('#btwDepartmentsCommunications').val(data['DescribeDepartmentRelationsh']);
+
+                    // input 21
+                    $('#withinDepartmentCommunications').val(data['DescribeRelWithinDepts']);
+
+                    $('#btwDepartmentsCommunications').val(data['DescribeDepartmentRelationsh']);
+                    // input 22
+                    $('#actionToStay').val(data['ActiontoStay']);
+                    // input 23
+                    $('#newOfferNotIncurrent').val(data['NewEmpOfferNotincurr']);
+
+                    //input 24
+                    if (data['StayifOffered'] === true) {
+                        $('#stayIfOffered option[value="True"]').prop('selected',
+                            true);
+                    } else if (data['StayifOffered'] === false) {
+                        $('#stayIfOffered option[value="False"]').prop('selected',
+                            true);
+                    } else {
+                        $('#satisfactionWithCurrentEmployer option[value="0"]').prop('selected',
+                            true);
+                    }
+                    //input 25
+                    if (data['RecommendLBDAtoFriend'] === 'Yes') {
+                        $('#recommendToAFriend option[value="1"]').prop('selected',
+                            true);
+                    } else if (data['RecommendLBDAtoFriend'] === 'No') {
+                        $('#recommendToAFriend option[value="2"]').prop('selected',
+                            true);
+                        $('#explanationForNotRecommendingRow').show();
+                        $('#explanationForNotRecommending').val(data['ReccIfNoExplain']);
+                        $('#explanationForNotRecommending').prop('disabled', false);
+                    } else {
+                        $('#recommendToAFriend option[value="0"]').prop('selected',
+                            true);
+                    }
+
+                    // input 23
+                    $('#any_otherComment').val(data['AnyotheComment']);
+
+
+                    if (headerStatus === 'New') {
+                        $('#myAction').val('modify');
+                        $('#exitNo').val(data['ExitClearanceNo']);
+                        $('#factorsDetrimentalToRelations').prop('disabled', false);
+                        $('#reasonForLeaving').prop('disabled', false);
+                        $('#suggestionsToImprove').prop('disabled', false);
+                        $('#beneficialConditions').prop('disabled', false);
+                        $('#submitBtn').text('Edit');
+                        $approvalForm.show();
+
+                    } else if (headerStatus == 'Pending Approval') {
+                        ApproversData(headerCode);
+                        $approvalDiv.show();
+                        //$CancelApprovalForm.show();
+                        $('#natureOfSeparation').prop('disabled', true);
+                        $('#satisfactionWithCurrentEmployer').prop('disabled', true);
+                        $('#fairandEqualPolicy').prop('disabled', true);
+                        $('#relationshipWithSupervisor').prop('disabled', true);
+                        $('#satisfactionWithSupervisor').prop('disabled', true);
+                        $('#workingConditions').prop('disabled', true);
+                        $('#workingEnvironment').prop('disabled', true);
+                        $('#feedbackOnPerformance').prop('disabled', true);
+                        $('#appraisalSystemWorked').prop('disabled', true);
+                        $('#whatYouLiked').prop('disabled', true);
+
+                        $('#whatYouDisliked').prop('disabled', true);
+                        $('#culture_and_feel').prop('disabled', true);
+                        $('#whatToChange').prop('disabled', true);
+
+                        $('#policesMakingWorkDifficult').prop('disabled', true);
+                        $('#organizationalThroughout').prop('disabled', true);
+                        $('#describeORganizationManagers').prop('disabled', true);
+
+                        $('#btwDepartmentsCommunications').prop('disabled', true);
+                        $('#withinDepartmentCommunications').prop('disabled', true);
+                        $('#actionToStay').prop('disabled', true);
+                        $('#newOfferNotIncurrent').prop('disabled', true);
+                        $('#stayIfOffered').prop('disabled', true);
+                        $('#recommendToAFriend').prop('disabled', true);
+                        $('#explanationForNotRecommending').prop('disabled', true);
+                        $('#any_otherComment').prop('disabled', true);
+                        $('#submitBtn').prop('disabled', true);
+
+                    } else if (headerStatus == 'Approved') {
+                        // $('#collapseBtnTwo').addClass('collapsed');
+                        // $('#collapseTwo').removeClass('show');
+                        // $('#collapseBtnThree').removeClass('collapsed');
+                        // $('#collapseFour').addClass('show'); 
+                        $('#natureOfSeparation').prop('disabled', true);
+                        $('#satisfactionWithCurrentEmployer').prop('disabled', true);
+                        $('#fairandEqualPolicy').prop('disabled', true);
+                        $('#relationshipWithSupervisor').prop('disabled', true);
+                        $('#satisfactionWithSupervisor').prop('disabled', true);
+                        $('#workingConditions').prop('disabled', true);
+                        $('#workingEnvironment').prop('disabled', true);
+                        $('#feedbackOnPerformance').prop('disabled', true);
+                        $('#appraisalSystemWorked').prop('disabled', true);
+                        $('#whatYouLiked').prop('disabled', true);
+
+                        $('#whatYouDisliked').prop('disabled', true);
+                        $('#culture_and_feel').prop('disabled', true);
+                        $('#whatToChange').prop('disabled', true);
+
+                        $('#policesMakingWorkDifficult').prop('disabled', true);
+                        $('#organizationalThroughout').prop('disabled', true);
+                        $('#describeORganizationManagers').prop('disabled', true);
+
+                        $('#btwDepartmentsCommunications').prop('disabled', true);
+                        $('#withinDepartmentCommunications').prop('disabled', true);
+                        $('#actionToStay').prop('disabled', true);
+                        $('#newOfferNotIncurrent').prop('disabled', true);
+                        $('#stayIfOffered').prop('disabled', true);
+                        $('#recommendToAFriend').prop('disabled', true);
+                        $('#explanationForNotRecommending').prop('disabled', true);
+                        $('#any_otherComment').prop('disabled', true);
+                        $('#submitBtn').hide();
+                        $approvalForm.hide();
+
+                    } else {
+                        $('#myAction').val('insert');
+                        $('#exitNo').val('');
+                        $('#submitBtn').text('Submit');
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        $approvalForm.on('submit', (e) => {
+            e.preventDefault();
+            $('#approve-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: "/selfservice/ClearanceApprovalRequest/",
+                data: {
+                    loanNo: headerCode,
+                    soap_function: 'FnSubmitExitApproval',
+                    myAction: $('#sendMyaction').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (data) {
+                    $('#approve-spinner').hide();
+                    ApproversData(headerCode);
+                    if (data['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: data['message'],
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: data['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#approve-spinner').hide();
+                }
+            });
+        });
+        $CancelApprovalForm.on('submit', (e) => {
+            e.preventDefault();
+            $('#approve-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: "/selfservice/ClearanceApprovalRequest/",
+                data: {
+                    loanNo: headerCode,
+                    soap_function: 'FnSubmitExitApproval',
+                    myAction: $('#cancelMyaction').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (data) {
+                    $('#approve-spinner').hide();
+                    if (data['success'] == true) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: data['message'],
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                    } else {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: data['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#approve-spinner').hide();
+                }
+            });
+        });
+
+        function ApproversData(pk) {
+            $.ajax({
+                url: "/selfservice/ApproversData/" + pk + "/",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var tableBody = $('#approvers_table tbody');
+                    tableBody.empty();
+                    for (var i = 0; i < data.length; i++) {
+                        var Entry_No_ = data[i].Entry_No_;
+                        var Approver_ID = data[i].Approver_ID;
+                        var Sequence_No_ = data[i].Sequence_No_;
+                        var ApproverStatus = data[i].Status;
+                        var Last_Modified_By_User_ID = data[i].Last_Modified_By_User_ID;
+                        var Last_Date_Time_Modified = data[i].Last_Date_Time_Modified;
+
+                        var row = $('<tr>');
+                        row.append($('<td>').text(Entry_No_));
+                        row.append($('<td>').text(Approver_ID));
+                        row.append($('<td>').text(Sequence_No_));
+                        row.append($('<td>').text(ApproverStatus));
+                        row.append($('<td>').text(Last_Modified_By_User_ID));
+                        row.append($('<td>').text(moment(
+                                Last_Date_Time_Modified, "YYYY-MM-DD")
+                            .format('Do MMM YYYY')));
+                        tableBody.append(row);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                },
+            });
+        }
+
+        $headerForm.on('submit', (e) => {
+            e.preventDefault();
+            $('#header-spinner').show(200);
+            console.log($('#myAction').val())
+            $.ajax({
+                type: 'POST',
+                url: '/selfservice/clearance',
+                data: {
+                    exitNo: $("#exitNo").val(),
+                    myAction: $("#myAction").val(),
+                    natureOfSeparation: $('#natureOfSeparation').val(),
+                    reasonForLeaving: $('#reasonForLeaving').val(),
+                    satisfactionWithCurrentEmployer: $('#satisfactionWithCurrentEmployer')
+                        .val(),
+                    fairandEqualPolicy: $('#fairandEqualPolicy').val(),
+                    satisfactionWithSupervisor: $('#satisfactionWithSupervisor').val(),
+                    relationshipWithSupervisor: $('#relationshipWithSupervisor').val(),
+                    workingConditions: $('#workingConditions').val(),
+                    workingEnvironment: $('#workingEnvironment').val(),
+                    feedbackOnPerformance: $('#feedbackOnPerformance').val(),
+                    appraisalSystemWorked: $('#appraisalSystemWorked').val(),
+                    whatYouLiked: $('#whatYouLiked').val(),
+                    whatYouDisliked: $('#whatYouDisliked').val(),
+                    culture_and_feel: $('#culture_and_feel').val(),
+                    whatToChange: $('#whatToChange').val(),
+                    policesMakingWorkDifficult: $('#policesMakingWorkDifficult').val(),
+                    factorsDetrimentalToRelations: $('#factorsDetrimentalToRelations').val(),
+                    suggestionsToImprove: $('#suggestionsToImprove').val(),
+                    beneficialConditions: $('#beneficialConditions').val(),
+                    organizationalThroughout: $('#organizationalThroughout').val(),
+                    describeORganizationManagers: $('#describeORganizationManagers').val(),
+                    btwDepartmentsCommunications: $('#btwDepartmentsCommunications').val(),
+                    withinDepartmentCommunications: $('#withinDepartmentCommunications').val(),
+                    actionToStay: $('#actionToStay').val(),
+                    newOfferNotIncurrent: $('#newOfferNotIncurrent').val(),
+                    stayIfOffered: $('#stayIfOffered').val(),
+                    recommendToAFriend: $('#recommendToAFriend').val(),
+                    explanationForNotRecommending: $('#explanationForNotRecommending').val(),
+                    any_otherComment: $('#any_otherComment').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (response) {
+                    $('#header-spinner').hide();
+                    Clearance_Data();
+                    $headerForm.show(200);
+                    if (response['response']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: 'Clearance' + " " + response['response'] +
+                                " " +
+                                "updated successfully",
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                    } else if (response['error']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: response['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#header-spinner').hide();
+                }
+            });
+        });
+
+        $exitForm.on('submit', (e) => {
+            e.preventDefault();
+            $('#exit-spinner').show(200);
+            $.ajax({
+                type: 'POST',
+                url: '/selfservice/resignation/',
+                data: {
+                    myAction: $("#exitmyAction").val(),
+                    clearanceNo: headerCode,
+                    remarks: $('#remarks').val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function (response) {
+                    $('#exit-spinner').hide();
+                    if (response['response']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            backgroundColor: '#239B56',
+                            icon: 'las la-check-circle',
+                            title: 'Yeah',
+                            message: "Added successfully",
+                            position: 'topRight',
+                            progressBarColor: '#F4F6F7',
+                        });
+                    } else if (response['error']) {
+                        iziToast.show({
+                            theme: 'dark',
+                            icon: 'las la-exclamation',
+                            title: 'Error',
+                            message: response['error'],
+                            position: 'topRight',
+                            progressBarColor: '#ff0800',
+                        });
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                    $('#exit-spinner').hide();
+                }
+            });
+        });
+
+
+    });
+    var currentTab = 0; // Current tab is set to be the first tab (0)
+    showTab(currentTab); // Display the current tab
+
+    function showTab(n) {
+        // This function will display the specified tab of the form...
+        var x = document.getElementsByClassName("tab");
+        x[n].style.display = "block";
+        //... and fix the Previous/Next buttons:
+        if (n == 0) {
+            document.getElementById("prevBtn").style.display = "none";
+        } else {
+            document.getElementById("prevBtn").style.display = "inline";
+        }
+        if (n == (x.length - 1)) {
+            if (headerStatus === 'Pending Approval' || headerStatus === 'Approved') {
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("submitBtn").style.display = "none";
+            } else {
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("submitBtn").style.display = "inline";
+            }
+        } else {
+            document.getElementById("nextBtn").style.display = "inline";
+            document.getElementById("submitBtn").style.display = "none";
+        }
+        //... and run a function that will display the correct step indicator:
+        fixStepIndicator(n)
+    }
+
+    function nextPrev(n) {
+        var x = document.getElementsByClassName("tab");
+        x[currentTab].style.display = "none";
+        currentTab += n;
+        if (currentTab < 0) {
+            currentTab = 0;
+        } else if (currentTab >= x.length) {
+            currentTab = x.length - 1;
+        }
+        showTab(currentTab);
+    }
+
+    function validateForm() {
+        // This function deals with validation of the form fields
+        var x, y, i, valid = true;
+        x = document.getElementsByClassName("tab");
+        y = x[currentTab].getElementsByTagName("input");
+        // A loop that checks every input field in the current tab:
+        for (i = 0; i < y.length; i++) {
+            // If a field is empty...
+            if (y[i].value == "") {
+                // add an "invalid" class to the field:
+                y[i].className += " invalid";
+                // and set the current valid status to false
+                valid = false;
+            }
+        }
+        // If the valid status is true, mark the step as finished and valid:
+        if (valid) {
+            document.getElementsByClassName("step")[currentTab].className += " finish";
+        }
+        return valid; // return the valid status
+    }
+
+    function fixStepIndicator(n) {
+        // This function removes the "active" class of all steps...
+        var i, x = document.getElementsByClassName("step");
+        for (i = 0; i < x.length; i++) {
+            x[i].className = x[i].className.replace(" active", "");
+        }
+        //... and adds the "active" class on the current step:
+        x[n].className += " active";
+    }
+</script>
+
+{% endblock %}

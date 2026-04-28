@@ -1,0 +1,436 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% load static %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper" style="padding-bottom: 30rem;">
+        <div class="row">
+            <div class="col-md-12">
+                <ol class="breadcrumb shadow-lg  d-flex justify-content-start inner-breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home</a>
+                    </li>
+                    <li class="breadcrumb-item ">
+                        <a href="{% url 'approve' %}" class="breadcrumbs text-dark">
+                           Approvals
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item "><span class="breadcrumbs text-muted">
+                            {{res.Document_No_}}
+                        </span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row gx-2 my-3">
+            <div class="col-md-3">
+                <div class="card l-bg-cherry statCard h-100">
+                    <div class="card-statistic-3 p-4">
+                        <div class="card-icon card-icon-large"><i class="fas fa-file"></i></div>
+                        <div class="mb-4">
+                            <h5 class="card-title mb-0">Document No</h5>
+                        </div>
+                        <div class="row align-items-center mb-2 d-flex">
+                            <div class="col-md-12">
+                                <h2 class="d-flex align-items-center mb-0">
+                                    {{res.Document_No_}}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card l-bg-blue-dark statCard h-100">
+                    <div class="card-statistic-3 p-4">
+                        <div class="card-icon card-icon-large"><i class="fas fa-file"></i></div>
+                        <div class="mb-4">
+                            <h5 class="card-title mb-0">Document Type</h5>
+                        </div>
+                        <div class="row align-items-center mb-2 d-flex">
+                            <div class="col-md-12">
+                                <h2 class="d-flex align-items-center mb-0">
+                                    {% if res.Document_Type == '20' %}
+                                    Leave Application
+                                    {% elif res.Document_Type == '19' %}
+                                    Training Request
+                                    {% elif res.Document_Type == '7' %}
+                                    Imprest Requisition
+                                    {% elif res.Document_Type == '8' %}
+                                    Imprest Surrender
+                                    {% elif res.Document_Type == '13' %}
+                                    Staff Claim
+                                    {% elif res.Document_Type == '9' %}
+                                    Float Imprest
+                                    {% elif res.Document_Type == '10' %}
+                                    Float Imprest Surrender
+                                    {% elif res.Document_Type == '12' %}
+                                    Float Imprest Surrender
+                                    {% elif res.Document_Type == '53' %}
+                                    Repair/Mentainance
+                                    {% elif res.Document_Type == '11' %}
+                                    Repair/Mentainance
+                                    {% elif res.Document_Type == '29' %}
+                                    Payroll Loan Application
+                                    {% elif res.Document_Type == '23' %}
+                                    Employee Transfer
+                                    {% elif res.Document_Type == '31' %}
+                                    Employee Promotion
+                                    {% elif res.Document_Type == '55' %}
+                                    Staff Payroll Approval
+                                    {% elif res.Document_Type == '6' %}
+                                    Payment Voucher
+                                    {% elif res.Document_Type == '30' %}
+                                    Acting
+                                    {% elif res.Document_Type == '21' %}
+                                    Transport Request
+                                    {% else %}
+                                    {{res.Document_Type}}
+                                    {% endif %}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card l-bg-green-dark statCard h-100">
+                    <div class="card-statistic-3 p-4">
+                        <div class="card-icon card-icon-large"><i class="fas fa-users"></i></div>
+                        <div class="mb-4">
+                            <h5 class="card-title mb-0">Sender</h5>
+                        </div>
+                        <div class="row align-items-center mb-2 d-flex">
+                            <div class="col-md-12">
+                                <h2 class="d-flex align-items-center mb-0">
+                                    {{res.Sender_ID}}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card l-bg-orange-dark statCard h-100">
+                    <div class="card-statistic-3 p-4">
+                        <div class="card-icon card-icon-large"><i class="fas fa-calendar-times"></i></div>
+                        <div class="mb-4">
+                            <h5 class="card-title mb-0">Due Date</h5>
+                        </div>
+                        <div class="row align-items-center mb-2 d-flex">
+                            <div class="col-md-12">
+                                <h2 class="d-flex align-items-center mb-0">
+                                    {{res.Due_Date}}
+                                </h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card p-3">
+            {% if state == 'Imprest' %}
+            {% include 'details/imprest_approval.html' %}
+            {% elif state == 'Leave' %}
+            {% include 'details/leave_approval.html' %}
+            {% elif state == 'Training' %}
+            {% include 'details/training_approval.html' %}
+            {% elif state == 'Surrender' %}
+            {% include 'details/imp_surrender_approval.html' %}
+            {% elif state == 'Staff Claim' %}
+            {% include 'details/claim_approval.html' %}
+            {% elif state == 'Purchase' %}
+            {% include 'details/purchase_approval.html' %}
+            {% elif state == 'Repair' %}
+            {% include 'details/repair_approval.html' %}
+            {% elif state == 'Store' %}
+            {% include 'details/store_approval.html' %}
+            {% elif state == "voucher" %}
+            {% include 'details/voucher_approval.html' %}
+            {% elif state == "petty cash" %}
+            {% include 'details/petty_cash_approvals.html' %}
+            {% elif state == "petty cash surrender" %}
+            {% include 'details/petty_surrender.html' %}
+            {% elif state == "advance" %}
+            {% include 'details/advance_approval.html' %}
+            {% elif state == "Transfer" %}
+            {% include 'details/transfer_approvals.html' %}
+            {% elif state == "Promotion" %}
+            {% include 'details/promotion_approval.html' %}
+            {% elif state == "Acting" %}
+            {% include 'details/acting_approval.html' %}
+            {% elif state == "Transport" %}
+            {% include 'details/transport_approval.html' %}
+            {% endif %}
+        </div>
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            Attachments
+                        </h4>
+                        <ul class="inbox-wid list-unstyled">
+                            {% for data in file %}
+                            <div class="col-lg-4 col-xl-3">
+                                <div class="file-man-box">
+                                    <div class="file-img-box"><img src="{% static 'icons/file.png' %}" alt="icon">
+                                    </div>
+                                    <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                        <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                        <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                        <button class="file-download mx-1"><i
+                                                class="fa fa-download text-success"></i></button>
+                                    </form>
+                                    <div class="file-man-title">
+                                        <h5 class="mb-0 text-overflow">
+                                            {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <img src="{% static 'icons/empty-box.png' %}" class="img-fluid" height="100" width="100"
+                                alt="">
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if res.Status == 'Open' %}
+        <div class="row my-3">
+            <div class="d-grid gap-2 d-md-block">
+                <div style="display: inline-block;">
+                    {% if res.Document_Type == '12' %}
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#purchaseApproval"
+                        type="button">Approve
+                        Document</button>
+                    {% elif res.Document_Type == '20' %}
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#leaveApproval"
+                        type="button">Approve
+                        Document</button>
+                    {% else %}
+                    <form id="myForm" action="{% url 'ApprovalAction' res.Document_No_ %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="approve">
+                        <input type="hidden" name="approvalComments" value="">
+                        <input type="hidden" name="procurement_method" value="None">
+                        <input type="hidden" name="method_justification" value="None">
+                        <input type="hidden" class="form-control" name="entryNo" value="{{res.Entry_No_}}">
+                        <input type="hidden" name="reliever" value="None">
+                        <input type="hidden" name="newAppliedDays" value="0">
+                        <input type="hidden" name="Start_Date" value="0001-01-01">
+                        <input type="hidden" name="delegate" value="">
+                        <button class="btn btn-primary" type="submit">Approve
+                            Document</button>
+                    </form>
+                    {% endif %}
+
+                </div>
+                {% if HOD_User == True %}
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#delegate" type="button">Delegate
+                    Document</button>
+                {% endif %}
+
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reject" type="button">Reject
+                    Approval</button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="modal fade" id="reject" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Reject
+                        Approval
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="myForm" action="{% url 'ApprovalAction' res.Document_No_ %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" class="form-control" name="entryNo" value="{{res.Entry_No_}}">
+                        <input type="hidden" name="myAction" value="reject">
+                        <input type="hidden" name="procurement_method" value="None">
+                        <input type="hidden" name="method_justification" value="None">
+                        <input type="hidden" name="reliever" value="None">
+                        <input type="hidden" name="newAppliedDays" value="0">
+                        <input type="hidden" name="Start_Date" value="0001-01-01">
+                        <input type="hidden" name="delegate" value="">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-2">
+                                    <label for="purpose" class="form-label">Reason <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" name="approvalComments" rows="3" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="purchaseApproval" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        Approve Document{{res.Document_No_}}
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="myForm" action="{% url 'ApprovalAction' res.Document_No_ %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" class="form-control" name="entryNo" value="{{res.Entry_No_}}">
+                        <input type="hidden" name="myAction" value="approve">
+                        <input type="hidden" name="approvalComments" value="">
+                        <input type="hidden" name="reliever" value="None">
+                        <input type="hidden" name="newAppliedDays" value="0">
+                        <input type="hidden" name="Start_Date" value="0001-01-01">
+                        <input type="hidden" name="delegate" value="">
+                        <div class="row my-4">
+                            <div class="col-md-12">
+                                <label class="form-label">Procurement Method</label>
+                                <select name="procurement_method" id="procurement_method" class="form-select">
+                                    <option value="0" disabled selected>--Select--</option>
+                                    {% for method in ProcurementMethods %}
+                                    <option value="{{method.Code}}">{{method.Description}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-2">
+                                    <label for="purpose" class="form-label">Procurement Method Justification <span
+                                            class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" name="method_justification" rows="3"
+                                        required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="leaveApproval" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        Approve Document{{res.Document_No_}}
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="myForm" action="{% url 'ApprovalAction' res.Document_No_ %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" class="form-control" name="entryNo" value="{{res.Entry_No_}}">
+                        <input type="hidden" name="myAction" value="approve">
+                        <input type="hidden" name="approvalComments" value="">
+                        <input type="hidden" name="procurement_method" value="None">
+                        <input type="hidden" name="method_justification" value="None">
+                        <input type="hidden" name="delegate" value="">
+                        <div class="row my-3">
+                            <div class="col-md-6">
+                                <label for="" class="form-label">Leave Start Date <span
+                                        class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="Start_Date" value="{{data.Start_Date}}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Days Applied</label>
+                                <input type="number" class="form-control" value="{{data.Days_Applied}}"
+                                    name="newAppliedDays">
+                            </div>
+                        </div>
+                        <div class="row my-4">
+                            <div class="col-md-12">
+                                <label class="form-label">Leave Reliever</label>
+                                <select name="reliever" id="reliever" class="form-select">
+                                    <option value="0" disabled selected>--Select--</option>
+                                    {% for reliever in relievers %}
+                                    <option value="{{reliever.No_}}">{{reliever.First_Name}} {{reliever.Last_Name}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="delegate" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        Delegate Document{{res.Document_No_}}
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="myForm" action="{% url 'ApprovalAction' res.Document_No_ %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="myAction" value="delegate">
+                        <input type="hidden" name="approvalComments" value="">
+                        <input type="hidden" name="procurement_method" value="None">
+                        <input type="hidden" name="method_justification" value="None">
+                        <input type="hidden" class="form-control" name="entryNo" value="{{res.Entry_No_}}">
+                        <input type="hidden" name="reliever" value="None">
+                        <input type="hidden" name="newAppliedDays" value="0">
+                        <input type="hidden" name="Start_Date" value="0001-01-01">
+                        <div class="row my-4">
+                            <div class="col-md-12">
+                                <label class="form-label">Delegate To</label>
+                                <select name="delegate" class="form-select">
+                                    <option value="0" disabled selected>--Select--</option>
+                                    {% for delegate in delegates %}
+                                    <option value="{{delegate.Employee_No_}}">{{delegate.User_ID}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+</section>
+
+{% endblock %}

@@ -1,0 +1,459 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+Float Imprest SURRENDER DETAILS
+{% endblock %}
+
+{% block head %}
+
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1.1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'PettyCashSurrender' %}" class="breadcrumbs text-dark"><span
+                                class="brs">{{res.Status}}
+                            </span>PettyCashSurrender
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="breadcrumbs text-muted">{{res.No_}}
+                        </span>
+                    </li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Status == "Open"  %}
+                    <button class="button-88" type="button" data-bs-toggle="modal" data-bs-target="#Attachment">
+                        <i class="fas fa-upload mr-1" style="display:inline-block"></i> Upload Attachment</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form class="row g-3">
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Surrender Number</label>
+                                                <input type="text" class="form-control" placeholder="{{res.No_}}"
+                                                    readonly>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Date Created</label>
+                                                <input type="text" id="date_inserted" class="form-control"
+                                                    placeholder="{{res.Date}}" readonly>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Surrender Date</label>
+                                                <input type="text" id="surrender_date" class="form-control"
+                                                    placeholder="{{res.Surrender_Date}}" readonly>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Account No</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Account_No_}}" readonly>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Payee</label>
+                                                <input type="text" class="form-control" placeholder="{{res.Payee}}"
+                                                    readonly>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Pay Mode</label>
+                                                <input type="text" class="form-control" placeholder="{{res.Pay_Mode}}"
+                                                    readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Float Imprest Amount</label>
+                                                <input type="text" class="form-control" id="Petty_Cash_Amount"
+                                                    placeholder="{{res.Petty_Cash_Amount}}" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Actual Amount Spent</label>
+                                                <input type="text" class="form-control"
+                                                    id="Actual_Petty_Cash_Amount_Spent"
+                                                    placeholder="{{res.Actual_Petty_Cash_Amount_Spent}}" readonly>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <label for="inputAddress" class="form-label">Purpose</label>
+                                                <textarea class="form-control" placeholder="{{res.Payment_Narration}}"
+                                                    rows="3" readonly></textarea>
+                                            </div>
+                                    </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingThree">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                    aria-expanded="true" aria-controls="collapseThree">Surrender Lines
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseThree" class="collapse show" aria-labelledby="headingThree"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <table id="example"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr id="tops">
+                                            <th id="long">Expenditure Type</th>
+                                            <th>Description</th>
+                                            <th>Actual Spent</th>
+                                            <th>Remaining Amount</th>
+                                            <th>Amount</th>
+                                            {% if res.Status == "Open" %}
+                                            <th>Action</th>
+                                            {% endif %}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for line in line %}
+                                        <tr>
+                                            <td>{{line.Expenditure_Type}}</td>
+                                            <td>{{line.Description}}</td>
+                                            <td id="Actual_Spent{{line.Line_No}}">{{line.Actual_Spent}}</td>
+                                            <td id="Remaining_Amount{{line.Line_No}}">{{line.Remaining_Amount}}
+                                            </td>
+                                            <td id="Amount{{line.Line_No}}">{{line.Amount}}</td>
+                                            {% if res.Status == "Open" %}
+                                            <td>
+
+                                                <a href="" class="btn btn-primary" data-toggle="tooltip"
+                                                    data-placement="top" title="Add Amount" data-bs-toggle="modal"
+                                                    data-bs-target="#trainedit{{line.Line_No}}"><i
+                                                        class="fas fa-plus"></i>
+                                                    Add Amount
+                                                </a>
+
+                                                <!-- Modal -->
+                                                <div class="modal fade" id="trainedit{{line.Line_No}}"
+                                                    data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+                                                    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                    <div
+                                                        class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="staticBackdropLabel">
+                                                                    Surrender Line
+                                                                    No {{line.Line_No}}
+                                                                </h5>
+                                                                <button type="button" class="btn-close btn-close-white"
+                                                                    data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form class="myForm needs-validation"
+                                                                    action="{% url 'PettySurrenderDetails' line.No %}"
+                                                                    method="post" novalidate>
+                                                                    {% csrf_token %}
+                                                                    <div class="mb-2">
+                                                                        <div class="row">
+                                                                            <div class="col-md-12">
+                                                                                <input type="hidden" name="lineNo"
+                                                                                    value="{{line.Line_No}}">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row">
+                                                                            <div class="row">
+                                                                                <div class="col-md-12">
+                                                                                    <label class="form-label">Actual
+                                                                                        Spent</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        name="actualSpent"
+                                                                                        placeholder="" required>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row my-3">
+                                                                            <div class="col-md-12">
+                                                                                <label for="purpose"
+                                                                                    class="form-label">Purpose <span
+                                                                                        class="text-danger">*</span></label>
+                                                                                <textarea class="form-control"
+                                                                                    name="narration" rows="3"
+                                                                                    required></textarea>
+                                                                            </div>
+                                                                        </div>
+                                                                        <button type="submit"
+                                                                            class="button-88 w-100">Submit <i
+                                                                                class="las la-arrow-right submit-icon"></i></button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $("#Actual_Spent{{line.AuxiliaryIndex2}}").empty()
+                                                            .append(currency(
+                                                                '{{line.Actual_Spent}}', {
+                                                                    separator: ','
+                                                                }).format());
+                                                        $("#Remaining_Amount{{line.AuxiliaryIndex2}}").empty()
+                                                            .append(currency(
+                                                                '{{line.Remaining_Amount}}', {
+                                                                    separator: ','
+                                                                }).format());
+                                                        $("#Amount{{line.AuxiliaryIndex2}}").empty()
+                                                            .append(currency(
+                                                                '{{line.Amount}}', {
+                                                                    separator: ','
+                                                                }).format());
+                                                    })
+                                                </script>
+                                            </td>
+                                            {% endif %}
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">My
+                                    Attachments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="row">
+                                {% for data in file %}
+                                <div class="col-lg-4 col-xl-3">
+                                    <div class="file-man-box">
+                                        {% if res.Status == 'Open' %}
+                                        <form action="{% url 'DeletePettySurrenderAttachment' data.No_  %}"
+                                            method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="docID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="tableID" value="{{data.Table_ID}}">
+                                            <button class="file-close" id="file-close"><i
+                                                    class="fa fa-times-circle"></i></button>
+                                        </form>
+                                        {% endif %}
+                                        <div class="file-img-box"><img src="{%  static 'img/logo/logo.jpeg' %}"
+                                                alt="icon">
+                                        </div>
+                                        <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                            <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                            <button class="file-download mx-1"><i
+                                                    class="fa fa-download text-success"></i></button>
+                                        </form>
+                                        <div class="file-man-title">
+                                            <h5 class="mb-0 text-overflow">
+                                                {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <div class="col-md-12 text-center">
+                                    <img src="{% static 'icons/empty-box.png' %}" class="img-fluid empty-box" alt="">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if res.Rejected_By_Approver == True and res.Status == 'Open' %}
+        <div class="row my-2 py-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            Rejection Comments
+                        </h4>
+                        <div class="row">
+                            <div class="chat-history">
+                                <ul class="m-b-0">
+                                    {% for comment in Comments %}
+                                    <li class="clearfix">
+                                        <div class="message-data">
+                                            <span class="message-data-time">{{comment.User_ID}}</span>
+                                        </div>
+                                        <div class="message my-message">{{comment.Comment}}</div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="row">
+            <div class="col-md-12">
+                {% if res.Status == "Open" %}
+                <div class="myForm my-3">
+                    <form action="{% url 'PettySurrenderApproval' res.No_ %}" method="POST"
+                        style="display: inline-block;">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="requisitionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif res.Status == "Pending Approval" %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'FnCancelPettySurrenderApproval' res.No_ %}" method="POST" class="myForm"
+                        id="approvalForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="requisitionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if res.Status == "Pending Approval" %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th id="long">Entry No</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}}</td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $("#ModifiedDate{{Approvers.Entry_No_}}")
+                                            .empty().append(moment(
+                                                    '{{Approvers.Last_Date_Time_Modified}}', "YYYY-MM-DD")
+                                                .format(
+                                                    'Do MMM YYYY'));
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    </div>
+
+    <div class="modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Upload Attachment</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'UploadPettySurrenderAttachment' res.No_ %}" method="post" class="myForm"
+                        enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class=" mb-3">
+                            <label class="form-label">Attachments</label>
+                            <input class="form-control" name="attachment" type="file" multiple>
+                        </div>
+                        <button type="submit" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        $("#Petty_Cash_Amount").attr("placeholder", currency('{{res.Petty_Cash_Amount}}', {
+            separator: ','
+        }).format()).val("").focus().blur();
+
+        $("#Actual_Petty_Cash_Amount_Spent").attr("placeholder", currency(
+            '{{res.Actual_Petty_Cash_Amount_Spent}}', {
+                separator: ','
+            }).format()).val("").focus().blur();
+
+        $("#date_inserted").attr("placeholder", moment(
+            '{{res.Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#surrender_date").attr("placeholder", moment(
+            '{{res.Surrender_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $("#due_date").attr("placeholder", moment(
+            '{{res.Due_Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+
+    })
+</script>
+
+{% endblock %}

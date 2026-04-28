@@ -1,0 +1,238 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+Employee Targets
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 35rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Employee Targets
+                        <span>
+                            <button type="submit" class="button-87" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdrop" style="float: right;"> <i
+                                    class="las la-plus text-white"></i> New Target
+                            </button>
+                        </span>
+                    </h1>
+                    <div class="m-4">
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill active">
+                                <a href="#home" class="nav-link" data-bs-toggle="tab">All Targets
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{Targets|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th>Target Description</th>
+                                                <th>Performance Indicators</th>
+                                                <th>Quarter 1</th>
+                                                <th>Quarter 2</th>
+                                                <th>Quarter 3</th>
+                                                <th>Quarter 4</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for Target in Targets %}
+                                            <tr>
+                                                <td>{{Target.TargetDescription}}</td>
+                                                <td>{{Target.PerformanceIndicators}}</td>
+                                                <td>
+                                                    {% if Target.Quarter1 == True %}
+                                                    Yes
+                                                    {% else %}
+                                                    No
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if Target.Quarter2 == True %}
+                                                    Yes
+                                                    {% else %}
+                                                    No
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if Target.Quarter3 == True %}
+                                                    Yes
+                                                    {% else %}
+                                                    No
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if Target.Quarter4 == True %}
+                                                    Yes
+                                                    {% else %}
+                                                    No
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn br text-dark"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#staticBackdrop{{Target.Code}}"> <i
+                                                            class="las la-pen-nib"></i> Edit
+                                                    </button>
+                                                    <form action="{% url 'EmployeeTargets' %}" method="post"
+                                                        style="display:inline-block">
+                                                        {% csrf_token %}
+                                                        <input type="hidden" name="targetCode" value="{{Target.Code}}">
+                                                        <input type="hidden" name="myAction" value="delete">
+                                                        <input type="hidden" name="divisionalObjectiveCode"
+                                                            value="{{Target.ObjectiveCode}}">
+                                                        <input type="hidden" name="targetDescription"
+                                                            value="{{Target.TargetDescription}}">
+                                                        <input type="hidden" name="performanceIndicators"
+                                                            value="{{Target.PerformanceIndicators}}">
+                                                        <button type="submit" class="btn btn-danger"> <i
+                                                                class="las la-trash-alt text-white"></i> Delete
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                            <div class="modal fade" id="staticBackdrop{{Target.Code}}"
+                                                data-bs-keyboard="false" tabindex="-1"
+                                                aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                <div
+                                                    class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">New Target</h5>
+                                                            <button type="button" class="btn-close btn-close-white"
+                                                                data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <form class="myForm" action="{% url 'EmployeeTargets' %}"
+                                                                method="POST" novalidate>
+                                                                {% csrf_token %}
+                                                                <input type="hidden" name="targetCode"
+                                                                    value="{{Target.Code}}">
+                                                                <input type="hidden" name="myAction" value="modify">
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <label class="form-label">Divisional
+                                                                            Objectives</label>
+                                                                        <select name="divisionalObjectiveCode"
+                                                                            class="form-select">
+                                                                            {% for objective in objectives %}
+                                                                            <option value="{{objective.Code}}"
+                                                                                {% if Target.ObjectiveCode == objective.Code %}
+                                                                                selected {% endif %}>
+                                                                                {{objective.DivisionalObjectiveDesc}}
+                                                                            </option>
+                                                                            {% endfor %}
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row my-3">
+                                                                    <div class="col-md-12">
+                                                                        <div class="col-md-12">
+                                                                            <label class="form-label">Target
+                                                                                Description</label>
+                                                                            <textarea class="form-control"
+                                                                                name="targetDescription" rows="3"
+                                                                                required>{{Target.TargetDescription}}</textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row my-3">
+                                                                    <div class="col-md-12">
+                                                                        <div class="col-md-12">
+                                                                            <label class="form-label">Performance
+                                                                                Indicators</label>
+                                                                            <textarea class="form-control"
+                                                                                name="performanceIndicators" rows="3"
+                                                                                required>{{Target.PerformanceIndicators}}</textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <button type="submit"
+                                                                    class="button-88 my-3 w-100">Submit <i
+                                                                        class="las la-arrow-right submit-icon"></i></button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Target</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" id="promotionForm" action="{% url 'EmployeeTargets' %}" method="POST"
+                        novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="targetCode" value="">
+                        <input type="hidden" name="myAction" value="insert">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Divisional Objectives</label>
+                                <select name="divisionalObjectiveCode" class="form-select">
+                                    <option value="" selected disabled>--select--</option>
+                                    {% for objective in objectives %}
+                                    <option value="{{objective.Code}}">{{objective.DivisionalObjectiveDesc}}</option>
+                                    {% empty %}
+                                    <option value="" disabled>No Set Objectives</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <label class="form-label">Target Description</label>
+                                    <textarea class="form-control" name="targetDescription" rows="3"
+                                        required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <label class="form-label">Performance Indicators</label>
+                                    <textarea class="form-control" name="performanceIndicators" rows="3"
+                                        required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

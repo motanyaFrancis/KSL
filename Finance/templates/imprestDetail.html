@@ -1,0 +1,698 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+IMPREST REQUISITION DETAILS
+{% endblock %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-between align-items-center">
+                <ol class="breadcrumb d-flex justify-content-start inner-breadcrumb" style="margin-left: -1.1rem;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}" class="breadcrumbs text-danger">
+                            <i class="fa fa-home"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'imprestReq' %}" class="breadcrumbs text-dark"><span class="brs">{{res.Status}}
+                            </span>Imprest
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="breadcrumbs text-muted">{{res.No_}}
+                        </span>
+                    </li>
+                </ol>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    {% if res.Status == "Open"  %}
+                    <button class="button-88" type="button" data-bs-toggle="modal" data-bs-target="#Attachment">
+                        <i class="fas fa-upload mr-1" style="display:inline-block"></i> Upload Attachment</button>
+                    {% if res.Budget_Memo_No_ == ""  %}
+                    <button class="button-88 me-md-2" type="button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop"><i class="las la-plus"></i> Add Imprest
+                        Lines</button>
+                    {% endif %}
+                    {% elif res.Status == "Released" %}
+                    <form action="{% url 'FnGenerateImprestReport' res.No_ %}" method="post"
+                        style="display:inline-block">
+                        {% csrf_token %}
+                        <button class="button-88" type="submit"> Preview Report</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="overview-content mt-4 row">
+            <div class="col-md-4">
+                <label class="custom-control" style="margin-left: -1.3rem;">
+                    <img src="{% static 'icons/loading.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Imprest Status: <span
+                            class="brs">{{res.Status}}</span></span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/coins.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Imprest Amount: <span class="brs"
+                            id="imprest_amount_card">{{res.Imprest_Amount}}</span></span>
+
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="custom-control custom-checkbox mb-3">
+                    <img src="{% static 'icons/schedule.png' %}" height="20" width="20" class="img-fluid" alt="">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Payment Due Date: <span id="due_date_card"
+                            class="brs">{{res.Due_Date}}</span></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div id="accordion" class="accordion-style">
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                                    aria-expanded="true" aria-controls="collapseOne">
+                                    Details
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form class="row g-3">
+                                            <div class="col-md-3">
+                                                <label class="form-label">Date Inserted</label>
+                                                <input type="text" id="date_inserted" class="form-control"
+                                                    placeholder="{{res.Date}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Account No</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Account_No_}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Travel Type</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="{{res.Travel_Type}}" readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Payee</label>
+                                                <input type="text" class="form-control" placeholder="{{res.Payee}}"
+                                                    readonly>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="inputAddress" class="form-label">purpose</label>
+                                                <textarea class="form-control" placeholder="{{res.Payment_Narration}}"
+                                                    rows="3" readonly></textarea>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingTwo">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false"
+                                    aria-controls="collapseTwo">Imprest Requisitions Lines</button>
+                            </h5>
+                        </div>
+                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-bs-parent="#accordion">
+                            <div class="card-body">
+                                <table id="example"
+                                    class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr id="tops">
+                                            <th id="long">Destination</th>
+                                            <th>Travel Date</th>
+                                            <th>Return Date</th>
+                                            <th>No of Days</th>
+                                            <th>Daily Rate</th>
+                                            <th>Amount</th>
+                                            {% if res.Rejected_By_Approver == True or res.Status == 'Open' %}
+                                            <th>Action</th>
+                                            {% endif %}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for line in line %}
+                                        <tr>
+                                            <td>{{line.Destination}}</td>
+                                            <td id="travel_date{{line.Line_No}}">{{line.Date_of_Project}}</td>
+                                            <td id="return_date{{line.Line_No}}">{{line.Date_of_Completion}}</td>
+                                            <td>{{line.No_of_Days}}</td>
+                                            <td id="daily_rate{{line.Line_No}}">{{line.Daily_Rate}}</td>
+                                            <td id="amount_rate{{line.Line_No}}">{{line.Amount}}</td>
+                                            {% if res.Rejected_By_Approver == True or res.Status == 'Open' %}
+                                            <td>
+                                                <button class="btn br text-dark" data-bs-toggle="modal"
+                                                    data-bs-target="#line_edit{{line.Line_No}}" data-toggle="tooltip"
+                                                    data-placement="top" title="edit"> <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form action="{% url 'FnDeleteImprestLine' res.No_%}" method="post"
+                                                    style="display:inline-block">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="lineNo" value="{{line.Line_No}}">
+                                                    <button class="btn btn-danger" type="submit"> <i
+                                                            class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            {% endif %}
+                                            <script>
+                                                $(document).ready(function () {
+                                                    $("#travel_date{{line.Line_No}}")
+                                                        .empty().append(moment(
+                                                                '{{line.Date_of_Project}}', "YYYY-MM-DD")
+                                                            .format(
+                                                                'Do MMM YYYY'));
+                                                    $("#return_date{{line.Line_No}}")
+                                                        .empty().append(moment(
+                                                                '{{line.Date_of_Completion}}', "YYYY-MM-DD")
+                                                            .format(
+                                                                'Do MMM YYYY'));
+
+                                                    $("#daily_rate{{line.Line_No}}")
+                                                        .empty()
+                                                        .append(currency(
+                                                            '{{line.Daily_Rate}}', {
+                                                                separator: ','
+                                                            }).format());
+                                                    $("#amount_rate{{line.Line_No}}")
+                                                        .empty()
+                                                        .append(currency(
+                                                            '{{line.Amount}}', {
+                                                                separator: ','
+                                                            }).format());
+
+                                                })
+                                            </script>
+                                        </tr>
+                                        <div class="modal fade" id="line_edit{{line.Line_No}}" data-bs-backdrop="static"
+                                            data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                            aria-hidden="true">
+                                            <div
+                                                class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="staticBackdropLabel">
+                                                            Edit Imprest Line No
+                                                            <span class="editSpan">{{line.Line_No}}</span>
+                                                        </h5>
+                                                        <button type="button" class="btn-close btn-close-white"
+                                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <form class="myForm" action="{% url 'IMPDetails' res.No_%}"
+                                                            method="post" novalidate>
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="lineNo" value="{{line.Line_No}}">
+                                                            <input type="hidden" name="myAction" value="modify">
+                                                            <input type="hidden" name="imprestType" value="1">
+                                                            <div class="mb-2 myForm">
+                                                                <div class="row my-3">
+                                                                    <div class="col-md-12">
+                                                                        <label class="form-label">Destination <span
+                                                                                class="text-danger">*</span></label>
+
+                                                                        <select class="form-select" name="destination"
+                                                                            required>
+                                                                            {% if res.Travel_Type == "Local" %}
+                                                                            {% for res in Local %}
+                                                                            <option value="{{res.Destination_Code}}"
+                                                                                {% if line.Destination == res.Destination_Code %}
+                                                                                selected {% endif %}>
+                                                                                {{res.Destination_Code}}</option>
+                                                                            {% endfor %}
+                                                                            {% elif res.Travel_Type == "Foreign" %}
+                                                                            {% for res in Foreign %}
+                                                                            <option value="{{res.Destination_Code}}"
+                                                                                {% if line.Destination == res.Destination_Code %}
+                                                                                selected {% endif %}>
+                                                                                {{res.Destination_Code}}</option>
+                                                                            {% endfor %}
+                                                                            {% endif %}
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row my-3">
+                                                                    <div class="col-md-6">
+                                                                        <label for="" class="form-label">Travel Date
+                                                                            <span class="text-danger">*</span></label>
+                                                                        <input type="date" class="form-control"
+                                                                            name="travel"
+                                                                            value="{{line.Date_of_Project}}" required>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <label for="" class="form-label">Return Date
+                                                                            <span class="text-danger">*</span></label>
+                                                                        <input type="date" class="form-control"
+                                                                            name="returnDate"
+                                                                            value="{{line.Date_of_Completion}}"
+                                                                            required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row my-3"
+                                                                    id="imprestTypeRow{{line.Line_No}}">
+                                                                    <div class="col-md-12">
+                                                                        <label for="" class="form-label">Requisition
+                                                                            Type <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <select name="requisitionType"
+                                                                            class="form-select"
+                                                                            id="imprestTypes{{line.Line_No}}"
+                                                                            onchange="edit_getRep()">
+                                                                            <option value='' selected='selected'>Select
+                                                                            </option>
+                                                                            {% for res in type %}
+                                                                            <option value='{{res.Code}}'
+                                                                                ren='{{res.Based_On_a_Table}}'>
+                                                                                {{res.Description}}
+                                                                            </option>
+                                                                            {% endfor %}
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row  my-3" style="display: none"
+                                                                    id="tableAmountRow{{line.Line_No}}">
+                                                                    <div class="col-md-12">
+                                                                        <label class="form-label">Amount</label>
+                                                                        <input type="number" class="form-control"
+                                                                            id="tableAmount{{line.Line_No}}" disabled
+                                                                            name="amount">
+                                                                    </div>
+                                                                </div>
+                                                                {% if res.Apply_on_behalf == True %}
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <label for="" class="form-label">Account No.
+                                                                        </label>
+                                                                        <select class="form-select" name="accountNo"
+                                                                            required>
+                                                                            <option selected disabled value="0">
+                                                                                --select--</option>
+                                                                            {% for acc in accountNo %}
+                                                                            <option value="{{acc.No}}">{{acc.Name}}
+                                                                            </option>
+                                                                            {% endfor %}
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                {% endif %}
+                                                                <button type="submit"
+                                                                    class="button-88 my-4 w-100">Submit</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <script>
+                                            document.addEventListener('DOMContentLoaded', function () {
+                                                function edit_getRep(lineNo) {
+                                                    var select = document.getElementById('imprestTypes' +
+                                                        lineNo);
+                                                    var ren = select.options[select.selectedIndex].getAttribute(
+                                                        'ren');
+                                                    if (ren === 'False') {
+                                                        document.getElementById('tableAmountRow' + lineNo).style
+                                                            .display = 'block';
+                                                        document.getElementById('tableAmount' + lineNo)
+                                                            .disabled = false;
+                                                    } else if (ren === 'True') {
+                                                        document.getElementById('tableAmount' + lineNo)
+                                                            .disabled = true;
+                                                        document.getElementById('tableAmountRow' + lineNo).style
+                                                            .display = 'none';
+                                                    }
+                                                }
+
+                                                // Attach event listener to all select elements with ids starting with 'imprestTypes'
+                                                var selects = document.querySelectorAll(
+                                                    'select[id^=imprestTypes]');
+                                                selects.forEach(function (select) {
+                                                    select.addEventListener('change', function () {
+                                                        var lineNo = this.id.match(/\d+/)[0];
+                                                        edit_getRep(lineNo);
+                                                    });
+                                                });
+                                            });
+                                        </script>
+
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">My
+                                    Attachments</button>
+                            </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#accordion">
+                            <div class="row m-2">
+                                {% for data in file %}
+                                <div class="col-lg-4 col-xl-3">
+                                    <div class="file-man-box">
+                                        {% if res.Status == 'Open' %}
+                                        <form action="{% url 'DeleteImprestAttachment' data.No_  %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="docID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="tableID" value="{{data.Table_ID}}">
+                                            <button class="file-close" id="file-close"><i
+                                                    class="fa fa-times-circle"></i></button>
+                                        </form>
+                                        {% endif %}
+                                        <div class="file-img-box"><img src="{% static 'img/logo/f1.png' %}" alt="icon">
+                                        </div>
+                                        <form action="{% url 'getDocs' data.No_ data.Table_ID %}" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="attachmentID" value="{{data.AuxiliaryIndex2}}">
+                                            <input type="hidden" name="File_Name" value="{{data.File_Name}}">
+                                            <input type="hidden" name="File_Extension" value="{{data.File_Extension}}">
+                                            <button class="file-download mx-1"><i
+                                                    class="fa fa-download text-success"></i></button>
+                                        </form>
+                                        <div class="file-man-title">
+                                            <h5 class="mb-0 text-overflow">
+                                                {{data.File_Name}}.{{data.File_Extension}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <img src="{% static 'icons/empty-box.png' %}" class="img-fluid" height="100" width="100"
+                                    alt="">
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% if res.Rejected_By_Approver == True and res.Status == 'Open' %}
+        <div class="row my-2 py-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            Rejection Comments
+                        </h4>
+                        <div class="row">
+                            <div class="chat-history">
+                                <ul class="m-b-0">
+                                    {% for comment in Comments %}
+                                    <li class="clearfix">
+                                        <div class="message-data">
+                                            <span class="message-data-time">{{comment.User_ID}}</span>
+                                        </div>
+                                        <div class="message my-message">{{comment.Comment}}</div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="row">
+            <div class="col-md-12">
+                {% if res.Status == "Open" %}
+                <div class="myForm my-3">
+                    <form action="{% url 'Impres' res.No_ %}" method="POST" style="display: inline-block;">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="requisitionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Request For Approval</button>
+                    </form>
+                </div>
+                {% elif res.Status == "Pending Approval" %}
+                <div class="d-grid gap-2 my-3">
+                    <form action="{% url 'ImpresCancel' res.No_ %}" method="POST" class="myForm" id="approvalForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="hidden" hidden name="requisitionNo" value="{{res.No_}}">
+                        </div>
+                        <button class="btn btn-info" type="submit">Cancel Request For Approval</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if res.Status == "Pending Approval" %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card" id="d-card">
+                    <h4 class="mt-2 mx-2 text-dark">Document Approvers</h4>
+                    <div class="card-body">
+                        <table id="example"
+                            class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                            style="width:100%">
+                            <thead>
+                                <tr id="tops">
+                                    <th id="long">Entry No</th>
+                                    <th>Name</th>
+                                    <th>Sequence</th>
+                                    <th>Status</th>
+                                    <th>Modified By</th>
+                                    <th>Modified Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Approvers in Approvers %}
+                                <tr>
+                                    <td>{{Approvers.Entry_No_}}</td>
+                                    <td>{{Approvers.Approver_ID}}</td>
+                                    <td>{{Approvers.Sequence_No_}}</td>
+                                    <td>{{Approvers.Status}}</td>
+                                    <td>{{Approvers.Last_Modified_By_User_ID}}</td>
+                                    <td id="ModifiedDate{{Approvers.Entry_No_}}">
+                                        {{Approvers.Last_Date_Time_Modified}}
+                                    </td>
+                                    <script>
+                                        $(document).ready(function () {
+                                            $("#ModifiedDate{{Approvers.Entry_No_}}")
+                                                .empty().append(moment(
+                                                        '{{Approvers.Last_Date_Time_Modified}}', "YYYY-MM-DD")
+                                                    .format(
+                                                        'Do MMM YYYY'));
+                                        })
+                                    </script>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Imprest Line
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="myForm" id="frm_" action="{% url 'IMPDetails' res.No_%}" method="post" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="lineNo" value="0">
+                        <input type="hidden" name="myAction" value="insert">
+                        <input type="hidden" name="imprestType" value="1">
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label class="form-label">Destination <span class="text-danger">*</span></label>
+
+                                <select class="form-select" name="destination" required>
+                                    <option selected disabled value="">Select Destination</option>
+                                    {% if res.Travel_Type == "Local" %}
+                                    {% for res in Local %}
+                                    <option value="{{res.Destination_Code}}">
+                                        {{res.Destination_Code}}</option>
+                                    {% endfor %}
+                                    {% elif res.Travel_Type == "Foreign" %}
+                                    {% for res in Foreign %}
+                                    <option value="{{res.Destination_Code}}">
+                                        {{res.Destination_Code}}</option>
+                                    {% endfor %}
+                                    {% endif %}
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="row my-3">
+                            <div class="col-md-6">
+                                <label for="" class="form-label">Travel Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="travel" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="" class="form-label">Return Date <span class="text-danger">*</span></label>
+                                <input type="date" id="to" class="form-control" name="returnDate" required>
+                            </div>
+                        </div>
+                        <div class="row my-3" id="imprestTypeRow">
+                            <div class="col-md-12">
+                                <label for="" class="form-label">Requisition Type <span
+                                        class="text-danger">*</span></label>
+                                <select name="requisitionType" class="form-select" id="imprestTypess"
+                                    onchange="getRep()">
+                                    <option value='' selected='selected'>Select</option>
+                                    {% for res in type %}
+                                    <option value='{{res.Code}}' ren='{{res.Based_On_a_Table}}'>
+                                        {{res.Description}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row tableAmountRow my-3" style="display: none">
+                            <div class="col-md-12">
+                                <label class="form-label">Amount</label>
+                                <input type="number" class="form-control tableAmount" disabled name="amount">
+                            </div>
+                        </div>
+                        {% if res.Apply_on_behalf == True %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="" class="form-label">Account No.
+                                </label>
+                                <select class="form-select" name="accountNo" required>
+                                    <option selected disabled value="0">--select--</option>
+                                    {% for acc in accountNo %}
+                                    <option value="{{acc.No}}">{{acc.Name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        {% endif %}
+                        <button type="submit" class="button-88  my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Upload <i class="las la-cloud-upload-alt"></i> Imprest
+                    Attachment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{% url 'UploadAttachment' res.No_ %}" method="post" class="myForm"
+                    enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class=" mb-3">
+                        <label class="form-label">Attachments </label>
+                        <input class="form-control" name="attachment" type="file" multiple>
+                    </div>
+                    <button type="submit" class="button-88 w-100">Submit <i
+                            class="las la-arrow-right submit-icon"></i></button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Report -->
+<script>
+    function getRep() {
+        var ren = document.forms['frm_'].elements['requisitionType'].options[document.forms['frm_'].elements[
+                'requisitionType'].selectedIndex]
+            .getAttribute('ren');
+
+        if (ren === 'False') {
+            $('.tableAmountRow').show(1000)
+            $('.tableAmount').prop('disabled', false);
+        } else if (ren === 'True') {
+            $('.tableAmount').prop('disabled', true);
+            $('.tableAmountRow').hide(1000)
+        }
+    }
+    // date validations 
+    var today = new Date().toISOString().substr(0, 10);
+    document.querySelector("input[name='travel']").setAttribute('min', today);
+    document.querySelector("input[name='travel']").addEventListener('change', function () {
+        document.querySelector("input[name='returnDate']").setAttribute('min', this.value);
+    });
+    // end validations 
+    $(document).ready(function () {
+        $("#imprest_amount_card")
+            .empty()
+            .append(currency(
+                '{{res.Imprest_Amount}}', {
+                    separator: ','
+                }).format());
+        $("#dsa_amount_card")
+            .empty()
+            .append(currency(
+                '{{res.DSA_Allowance_Amount}}', {
+                    separator: ','
+                }).format());
+        $("#due_date_card")
+            .empty().append(moment(
+                    '{{res.Due_Date}}', "YYYY-MM-DD")
+                .format(
+                    'Do MMM YYYY'));
+        $("#date_inserted").attr("placeholder", moment(
+            '{{res.Date}}', "YYYY-MM-DD").format(
+            'Do MMM YYYY')).val("").focus().blur();
+        $('#imprestType').on('change', function () {
+            if (this.value == "1") {
+                $('#imprestTypeRow').show(1000)
+                $('#imprestTypess').prop('disabled', false);
+                $('#DSATypeRow').hide(1300)
+                $('#DSAType').prop('disabled', true);
+            } else {
+                $('#imprestTypess').prop('disabled', true);
+                $('#imprestTypeRow').hide(1000);
+                $('#DSATypeRow').show(1300)
+                $('#DSAType').prop('disabled', false);
+            }
+        });
+    })
+</script>
+
+{% endblock %}

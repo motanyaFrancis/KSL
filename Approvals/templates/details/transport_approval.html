@@ -1,0 +1,67 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Date Created</label>
+                <input type="text" id="date_inserted" class="form-control" placeholder="{{data.Request_Date}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Mode of Travel</label>
+                <input type="text" class="form-control" placeholder="{{data.Mode_of_Travel}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Destination</label>
+                <input type="text" class="form-control" placeholder="{{data.Destination}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Planned Start Date</label>
+                <input type="text" class="form-control" id="Trip_Planned_Start_Date"
+                    placeholder="{{data.Trip_Planned_Start_Date}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Planned Start Time</label>
+                <input type="text" class="form-control" id="Start_Time" placeholder="{{data.Start_Time}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Planned End Date</label>
+                <input type="text" class="form-control" id="Trip_Planned_End_Date"
+                    placeholder="{{data.Trip_Planned_End_Date}}" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Return Time</label>
+                <input type="text" class="form-control" id="Return_Time" placeholder="{{data.Return_Time}}" readonly>
+            </div>
+            <div class="col-12">
+                <label for="inputAddress" class="form-label">Reason for Travel</label>
+                <textarea class="form-control" placeholder="{{data.Reason_for_Travel}}" rows="3" readonly></textarea>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card" id="d-card">
+            <h4 class="mt-2 mx-2 text-dark">Traveling Employees</h4>
+            <div class="card-body">
+                <table id="example" class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                    style="width:100%">
+                    <thead>
+                        <tr id="tops">
+                            <th id="long">Employee Number</th>
+                            <th id="long">Employee Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in travel %}
+                        <tr>
+                            <td>{{line.Employee_No_}}</td>
+                            <td>{{line.Employee_Name}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

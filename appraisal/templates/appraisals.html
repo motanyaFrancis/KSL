@@ -1,0 +1,121 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% block title %}
+Employee Appraisals
+{% endblock %}
+{% block main %}
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 35rem;">
+        <!--alert -->
+        {% include 'alerts.html' %}
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <h1 class="heading display-5 pb-3"><img src="{% static 'img/logo/logo.jpeg' %}" width="100px"
+                            class="img-fluid"> Employee Appraisals
+                    </h1>
+                    <div class="m-4">
+
+                        <ul class="nav nav-tabs table-tabs d-flex" id="myTab">
+                            <li class="nav-item flex-fill">
+                                <a href="#home" class="nav-link active" data-bs-toggle="tab">My Appraisals
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{task_get_open_appraisals|length}}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <a href="#pending" class="nav-link" data-bs-toggle="tab">Appraisal Requests
+                                    <span class="ml-1 badge rounded-pill olive_icon">
+                                        {{appraisal_requests|length}}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="home">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th>Departmental Appraisal Period</th>
+                                                <th>Department Code </th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appraisal in task_get_open_appraisals %}
+                                            <tr>
+                                                <td>{{appraisal.DepartmentalAppraisalPeriod}}</td>
+                                                <td>{{appraisal.DepartmentCode}}</td>
+                                                <td>{{appraisal.Status}}</td>
+                                                <td>
+                                                    {% if appraisal.Status == "Open" %}
+                                                    <form
+                                                        action="{% url 'FnInitiateEmployeeAppraisal' appraisal.Code %}"
+                                                        method="post" style="display: inline-block;">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-primary">Initiate</button>
+                                                    </form>
+                                                    {% else %}
+                                                    <a href="{% url 'AppraisalDetails' appraisal.Code %}"
+                                                        class="btn br text-dark btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> View <i class="las la-arrow-right"></i>
+                                                    </a>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pending">
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr id="tops">
+                                                <th>Appraisal No.</th>
+                                                <th>Department Code </th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appraisal in appraisal_requests %}
+                                            <tr>
+                                                <td>{{appraisal.Code}}</td>
+                                                <td>{{appraisal.DepartmentCode}}</td>
+                                                <td>{{appraisal.Status}}</td>
+                                                <td>
+
+                                                    <a href="{% url 'AppraisalDetails' appraisal.Code %}"
+                                                        class="btn br text-dark btn-icon-text" type="button"
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Click to View"> Appraise <i
+                                                            class="las la-arrow-right"></i>
+                                                    </a>
+
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

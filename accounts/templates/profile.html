@@ -1,0 +1,237 @@
+{% extends 'offcanvas.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% load static %}
+{% block main %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<script src="{% static 'css/boot/js/vendor.bundle.base.js' %}"></script>
+<section class="dash2">
+    <div class="content-wrapper general-bg" style="padding-bottom: 5rem;">
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="card data-card">
+                    <div class="row bg-color pt-3 pb-3 m-3 border border-3 rounded-3">
+                        <div class="col side-border d-flex">
+                            <div
+                                class="d-flex align-items-center profilepicture justify-content-between position-relative">
+                                {% if image_format and encoded_string %}
+                                <img src="data:image/{{ image_format }};base64,{{ encoded_string }}"
+                                    class="rounded-circle img-thumbnail img-fluid" alt="User Logo">
+                                {% else %}
+                                <img src="{% static 'img/logo/user.png' %}"
+                                    class="img-fluid rounded-circle img-thumbnail" alt="User Logo">
+                                {% endif %}
+                                <button type="button"
+                                    class="btn btn-outline-secondary rounded-circle position-absolute btn-dark"
+                                    data-bs-toggle="modal" data-bs-target="#Attachment"
+                                    style="bottom: 10px; right: 10px;">
+                                    <i class="fa-solid fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="ms-5">
+                                <h2>{{full}}</h2>
+                                <p class="p-0 m-0 text-secondary fw-bold my-2">Department:
+                                    {{user_responsibility_center}}</p>
+                                <p class="p-0 m-0 text-secondary fw-bold my-2">Employment Type:
+                                    {{Employment_Type}}</p>
+                                <p class="fw-bold p-0 m-0">Employee ID : {{employee_no}}</p>
+                                <p class="text-secondary fw-bold">Region: {{Region}}</p>
+
+                                <a href="#" class="my-3 text-small" data-bs-toggle="modal"
+                                    data-bs-target="#staticBackdrop"><span>Change
+                                        Password ?</span></a>
+
+                            </div>
+                        </div>
+                        <div class="col ms-3 fw-bold">
+                            <div class="row my-2">
+                                <div class="col-6">First Name:</div>
+                                <div class="col text-primary d-flex justify-content-between">{{first_name}}<div
+                                        class="border rounded-circle bg-light icon" data-bs-toggle="modal"
+                                        data-bs-target="#profile-info"> <img src="{% static 'img/pen.png' %}" alt="pen"
+                                            class="pen-icon"></div>
+                                </div>
+                            </div>
+                            <div class="row my-2">
+                                <div class="col-6">Middle Name:</div>
+                                <div class="col text-primary">{{middle_name}}</div>
+                            </div>
+                            <div class="row my-2">
+                                <div class="col-6">Last Name:</div>
+                                <div class="col text-primary">{{last_name}}</div>
+                            </div>
+                            <div class="row my-2">
+                                <div class="col-6">Phone Number:</div>
+                                <div class="col text-primary">{{personal_phone}}</div>
+                            </div>
+                            <div class="row my-2">
+                                <div class="col-6">Email:</div>
+                                <div class="col text-primary">{{email}}</div>
+                            </div>
+                            <div class="row my-2">
+                                <div class="col-6">Department:</div>
+                                <div class="col text-primary">{{user_responsibility_center}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row m-3 gap-3">
+                        <div class="col bg-color border  rounded-3 p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h3 class="my-2">Employee Beneficiaries</h3>
+                                </div>
+                            </div>
+                            <table id="example"
+                                class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                style="width:100%">
+                                <thead>
+                                    <tr id="tops">
+                                        <th>First Name</th>
+                                        <th>Middle Name</th>
+                                        <th>Last Name</th>
+                                        <th>Date of Birth</th>
+                                        <th>Gender</th>
+                                        <th>Phone</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for beneficiaries in new_beneficiaries %}
+                                    <tr class="fw-normal">
+                                        <td class="p-3">{{beneficiaries.FirstName}}</td>
+                                        <td>{{beneficiaries.MiddleName}}</td>
+                                        <td>{{beneficiaries.LastName}}</td>
+                                        <td>{{beneficiaries.DateofBirth}}</td>
+                                        <td>{{beneficiaries.Gender}}</td>
+                                        <td>{{beneficiaries.PhoneNo}}</td>
+                                        <td>{{beneficiaries.Percentage}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- end of new dashboard -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="Attachment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Update profile picture</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="/selfservice/Update_profile_picture" method="post" class="myForm"
+                        enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class=" mb-3">
+                            <label class="form-label">Select Image</label>
+                            <input class="form-control" name="profile_picture" type="file">
+                        </div>
+                        <button type="submit" class="btn button-88 my-3 w-100">Save <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="profile-info" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Employee Profile Update</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'profile' %}" method="post" class="myForm" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" value="" name="docNo">
+                        <input type="hidden" value="insert" name="myAction">
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="firstname" class="form-label">First Name</label>
+                                <input type="text" name="first_name" class="form-control mb-3" value="{{first_name}}"
+                                    placeholder="{{first_name}}">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col-md-12">
+                                <label for="middlename" class="form-label">Middle Name</label>
+                                <input type="text" name="middle_name" class="form-control" value="{{middle_name}}"
+                                    placeholder="{{middle_name}}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="last_name" class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control" value="{{last_name}}"
+                                    placeholder="{{last_name}}">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col-md-12">
+                                <label for="personalphone" class="form-label">Phone Number</label>
+                                <input type="text" name="personal_phone" value="{{personal_phone}}"
+                                    placeholder="{{personal_phone}}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="text" name="email" class="form-control" value="{{email}}"
+                                    placeholder="{{email}}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn button-88 my-3 w-100">Submit <i
+                                class="las la-arrow-right submit-icon"></i></button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Password
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="myForm" action="/selfservice/ChangePortalPassword/" method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label for="" class="form-label">Old Password<span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="old_password">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="row my-3">
+                            <div class="col-md-12">
+                                <label for="" class="form-label">New Password<span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="new_password">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="button-88 w-100">Submit <i
+                            class="las la-arrow-right submit-icon"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

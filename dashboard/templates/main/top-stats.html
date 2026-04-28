@@ -1,0 +1,73 @@
+<div class="row gx-1 gy-2">
+    <div class="col-md-2">
+        <div class="card-box bg-blue h-100">
+            <div class="inner">
+                <h3> {{app_leave_list}} </h3>
+                <p> Approved Leave Requests</p>
+            </div>
+            {% if app_leave_list == 0 %}
+            <a href="{% url 'leave' %}" class="card-box-footer">New Request <i class="las la-plus"></i></a>
+            {% elif app_leave_list > 0  %}
+            <a href="{% url 'leave' %}" class="card-box-footer">View All <i class="las la-arrow-circle-right"></i></a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-box bg-red h-100">
+            <div class="inner">
+                <h3> {{app_surrender_list}} </h3>
+                <p> Approved Imprest Surrenders </p>
+            </div>
+            {% if app_surrender_list == 0 %}
+            <a href="{% url 'imprestSurr' %}" class="card-box-footer">New Request <i class="las la-plus"></i></a>
+            {% elif app_surrender_list > 0  %}
+            <a href="{% url 'imprestSurr' %}" class="card-box-footer">View All <i
+                    class="las la-arrow-circle-right"></i></a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card-box bg-green h-100">
+            <div class="inner">
+                <h3> {{app_claim_list}} </h3>
+                <p> Approved Staff Claims</p>
+            </div>
+            {% if app_claim_list == 0 %}
+            <a href="{% url 'claim' %}" class="card-box-footer">New Request <i class="las la-plus"></i></a>
+            {% elif app_claim_list > 0  %}
+            <a href="{% url 'claim' %}" class="card-box-footer">View All <i class="las la-arrow-circle-right"></i></a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-box main-bg h-100">
+            {% if HOD_User == False %}
+            <div class="inner">
+                <h3> {{approved_general}} </h3>
+                <p> Approved General Requests </p>
+            </div>
+            {% if approved_general == 0 %}
+            <a href="{% url 'GeneralRequisition' %}" class="card-box-footer">New Request <i class="las la-plus"></i></a>
+            {% elif approved_general > 0  %}
+            <a href="{% url 'GeneralRequisition' %}" class="card-box-footer">View All <i
+                    class="las la-arrow-circle-right"></i></a>
+            {% endif %}
+
+            {% elif HOD_User == True %}
+            <div class="inner">
+                <h3> {{pending_approval_count}} </h3>
+                <p> Documents Pending Your Approval </p>
+            </div>
+            <a href="{% url 'approve' %}" class="card-box-footer">View <i class="las la-arrow-circle-right"></i></a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-2 col-sm-6">
+        <div class="card-box bg-orange h-100">
+            <div class="inner">
+                <h3 id="annual_balance">0</h3>
+                <p> Annual Leave Balance </p>
+            </div>
+        </div>
+    </div>
+</div>

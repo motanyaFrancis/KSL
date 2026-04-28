@@ -1,0 +1,95 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Request Number</label>
+                <input type="text" class="form-control" placeholder="{{data.Request_No_}}" readonly>
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Employee Name</label>
+                <input type="text" class="form-control" placeholder="{{data.Employee_Name}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Designation</label>
+                <input type="text" class="form-control" placeholder="{{data.Designation}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Adhoc</label>
+                <input type="text" class="form-control" placeholder="{{data.Adhoc}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Need Source</label>
+                <input type="text" class="form-control" placeholder="{{data.Need_Source}}" readonly>
+            </div>
+            {% if data.Adhoc == False %}
+            <div class="col-md-4">
+                <label class="form-label">Training Name</label>
+                <input type="text" class="form-control" placeholder="{{data.Description}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Training Need</label>
+                <input type="text" class="form-control" placeholder="{{data.Training_Need}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Planned End Date</label>
+                <input type="text" class="form-control" placeholder="{{data.Planned_End_Date}}" readonly>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Sponsor Type</label>
+                <input type="text" class="form-control" placeholder="{{data.Sponsor_Type}}" readonly>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Venue</label>
+                <input type="text" class="form-control" placeholder="{{data.Venue}}" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Provider</label>
+                <input type="text" class="form-control" placeholder="{{data.Provider}}" readonly>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Training Objectives</label>
+                <textarea class="form-control" placeholder="{{data.Training_Objectives}}" readonly></textarea>
+            </div>
+            {% endif %}
+            {% if data.Adhoc == True %}
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="card" id="d-card">
+                        <h4 class="mt-2 mx-2 text-dark">Adhoc Training Lines </h4>
+                        <div class="card-body">
+                            <table id="example"
+                                class="display table table-striped table-bordered dt-responsive table-responsive-lg"
+                                style="width:100%">
+                                <thead>
+                                    <tr id="tops">
+                                        <th id="long">Training Name</th>
+                                        <th>Training Area</th>
+                                        <th>Training Objectives</th>
+                                        <th>Location</th>
+                                        <th>Venue</th>
+                                        <th>Provider</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for res in TrainLine %}
+                                    <tr>
+                                        <td>{{res.Training_Name}}</td>
+                                        <td>{{res.Training_area}}</td>
+                                        <td>{{res.Training_Objectives}}</td>
+                                        <td>{{res.Location}}</td>
+                                        <td>{{res.Venue}}</td>
+                                        <td>{{res.Provider}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</div>

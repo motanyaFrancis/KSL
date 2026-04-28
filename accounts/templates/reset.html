@@ -1,0 +1,44 @@
+{% extends "base-html.html" %}
+{% load static %}
+{% block title %}
+Verify
+{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="main bg-light" id="top">
+    <div class="container-fluid px-0" data-layout="container">
+        {% include 'alerts.html' %}
+        <div class="container">
+            <div class="row flex-center min-vh-100 py-5">
+                <div class="col-md-12">
+                    <div class="text-center my-4">
+                        <img src="{% static 'img/logo/logo.jpeg' %}" alt="phoenix" width="150">
+                        <h4 class="text-1000">Reset new password</h4>
+                        <p class="text-700">Type your new password</p>
+
+                    </div>
+                    <form class="mt-5" method="post" action="/selfservice/reset/">
+                        {% csrf_token %}
+                        <label class="form-label">Token</label>
+                        <input class="form-control mb-2" name="Token" type="text" placeholder="Token">
+                        <label class="form-label">New Password</label>
+                        <input class="form-control mb-2" name="password" type="password"
+                            placeholder="Type new password">
+                        <label class="form-label">Confirm New Password</label>
+                        <input class="form-control mb-4" name="confirmPassword" type="password"
+                            placeholder="Confirm new password">
+                        <button class="btn button-88 w-100" type="submit">Set Password</button>
+                    </form>
+                    <a href="/selfservice/" class="my-3"><span>Go Back
+                            ?</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}
