@@ -68,6 +68,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*').split(
 # Application definition
 
 INSTALLED_APPS = [
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -80,32 +81,16 @@ INSTALLED_APPS = [
 
     # user applications
     "dashboard",
-    "HR",
-    "Finance",
-    "Procurement",
-    "Approvals",
     "accounts",
-    "advance",
-    "myRequest",
-    "django_htmx",
     "base",
-    "resignation",
-    "transfers",
-    "promotions",
-    "pension",
-    "acting",
-    "reports",
-    "transport",
-    "budget",
-    "appraisal",
-    # "sales",
-    # "payments",
 ]
 
 # Add this line for token authentication
-INSTALLED_APPS += ['rest_framework.authtoken']
+INSTALLED_APPS += [
+    'rest_framework.authtoken',
+    ]
 
-ENCRYPTION_KEY = config('ENCRYPTION_KEY', default='your-encryption-key')
+ENCRYPT_KEY = config('ENCRYPT_KEY', default='kWzhgx8GNNWLZde+3nU5MyqB+JW37blGpvCYi0jogqs=')
 
 ASGI_APPLICATION = 'core.asgi.application'
 
@@ -117,13 +102,13 @@ CHANNEL_LAYERS = {
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "acting.custom_middleware.SessionTimeoutMiddleware",
     "dashboard.custom_middleware.SessionTimeoutMiddleware",
@@ -270,16 +255,29 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
 AUTHS = Session()
 
-WEBSERVICES_PASSWORD = config('WEBSERVICES_PASSWORD')
-WEBSERVICES_USERNAME = config('WEBSERVICES_USERNAME')
-
-SOAP_URL = config('SOAP_URL')
-O_DATA_ENDPOINT = config('O_DATA_ENDPOINT')
+WEB_SERVICE_UID = 'ksltest'
+WEB_SERVICE_PWD = "Finance@2026"
 
 
-AUTHS.auth = HTTPBasicAuth(WEBSERVICES_USERNAME, WEBSERVICES_PASSWORD)
-CLIENT = Client(SOAP_URL, transport=Transport(session=AUTHS))
-AUTHS = HTTPBasicAuth(WEBSERVICES_USERNAME, WEBSERVICES_PASSWORD)
+# O_DATA = "http://192.168.2.12:7053/LBDA/ODataV4/Company('LBDA'){}"
+# BASE_URL = "http://192.168.2.12:7052/LBDA/WS/LBDA/Codeunit/CuWebPortal"
+# APPRAISAL_URL = (
+#     "http://192.168.2.12:7052/LBDA/WS/LBDA/Codeunit/CuAppraisalWebPortal"
+# )
+
+O_DATA = config("O_DATA_ENDPOINT")
+BASE_URL = config("SOAP_URL")
+
+
+AUTHS.auth = HTTPBasicAuth(WEB_SERVICE_UID, WEB_SERVICE_PWD)
+
+CLIENT = Client(BASE_URL, transport=Transport(session=AUTHS))
+AUTHS = HTTPBasicAuth(WEB_SERVICE_UID, WEB_SERVICE_PWD)
+NOTIFICATION_EMAIL = config("NOTIFICATION_EMAIL")
+
 

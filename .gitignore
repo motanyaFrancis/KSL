@@ -12,3 +12,4 @@ test.html
 lbda_ess_portal
 logs/*
 staticfiles/*
+*.sqlite3
