@@ -124,11 +124,11 @@ class Login(UserObjectMixins, View):
                             )
                         request.session["Employee_No_"] = data["Employee_No_"]
 
-                        if not data.get("Customer_No_"):
-                            raise ValueError(
-                                "Customer_No_ is missing or empty in the user setup"
-                            )
-                        request.session["Customer_No_"] = data["Customer_No_"]
+                        # if not data.get("Customer_No_"):
+                        #     raise ValueError(
+                        #         "Customer_No_ is missing or empty in the user setup"
+                        #     )
+                        # request.session["Customer_No_"] = data["Customer_No_"]
 
                         if not data.get("User_ID"):
                             raise ValueError(
@@ -166,14 +166,14 @@ class Login(UserObjectMixins, View):
                                 raise ValueError(
                                     "Personal_Phone_No_ is missing or empty in employees table"
                                 )
-                            if not data.get("Global_Dimension_1_Code"):
-                                raise ValueError(
-                                    "Global_Dimension_1_Code is missing or empty in employees table"
-                                )
-                            if not data.get("Global_Dimension_2_Code"):
-                                raise ValueError(
-                                    "Global_Dimension_2_Code is missing or empty in employees table"
-                                )
+                            # if not data.get("Global_Dimension_1_Code"):
+                            #     raise ValueError(
+                            #         "Global_Dimension_1_Code is missing or empty in employees table"
+                            #     )
+                            # if not data.get("Global_Dimension_2_Code"):
+                            #     raise ValueError(
+                            #         "Global_Dimension_2_Code is missing or empty in employees table"
+                            #     )
                             if not data.get("Employment_Type"):
                                 raise ValueError(
                                     "Employment_Type is missing or empty in employees table"
@@ -197,11 +197,11 @@ class Login(UserObjectMixins, View):
                                 "Personal_Phone_No_"
                             ]
 
-                            request.session["Region"] = data["Global_Dimension_1_Code"]
+                            # request.session["Region"] = data["Global_Dimension_1_Code"]
 
-                            request.session["User_Responsibility_Center"] = (
-                                data["Global_Dimension_2_Code"],
-                            )
+                            # request.session["User_Responsibility_Center"] = (
+                            #     data["Global_Dimension_2_Code"],
+                            # )
 
                             request.session["Employment_Type"] = data["Employment_Type"]
 

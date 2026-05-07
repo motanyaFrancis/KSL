@@ -21,7 +21,7 @@ Verify
                         <p class="text-700">Type your new password</p>
 
                     </div>
-                    <form class="mt-5" method="post" action="/selfservice/reset/">
+                    <form class="mt-5" method="post" action="/reset/">
                         {% csrf_token %}
                         <label class="form-label">Token</label>
                         <input class="form-control mb-2" name="Token" type="text" placeholder="Token">
@@ -33,7 +33,7 @@ Verify
                             placeholder="Confirm new password">
                         <button class="btn button-88 w-100" type="submit">Set Password</button>
                     </form>
-                    <a href="/selfservice/" class="my-3"><span>Go Back
+                    <a href="/" class="my-3"><span>Go Back
                             ?</span></a>
                 </div>
             </div>

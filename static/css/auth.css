@@ -21,12 +21,13 @@
 }
 
 .btn {
-  width: 150px;
-  background-color: var(--candy-red);
+  /* width: 150px; */
+  padding: 10px 20px;
+  background-color: var(--first-color-light);
   border: none;
   outline: none;
-  height: 49px;
-  border-radius: 49px;
+  /* height: 49px; */
+  border-radius: 4px;
   color: #fff;
   text-transform: uppercase;
   font-weight: 600;
@@ -78,8 +79,8 @@
   margin-top: 10px;
 }
 
-.brand h2 {
-  color: white;
+.brand h5 {
+  /* color: white; */
   font-size: 1.6rem;
   font-weight: 500;
   font-style: normal;
@@ -116,12 +117,12 @@
   }
 }
 
-.logo {
+/* .logo {
   margin-top: 40px;
-}
+} */
 
 .logo img {
-  width: 150px;
+  width: 100px;
   height: auto;
 }
 

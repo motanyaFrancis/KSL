@@ -1,206 +1,176 @@
 {% extends "base-html.html" %}
 {% load static %}
+
 {% block title %}
 LOGIN
 {% endblock %}
+
 {% block head %}
-<link rel="stylesheet" href="{% static 'plugins/owlcarousel2/dist/assets/owl.carousel.min.css' %}">
-<link rel="stylesheet" href="{% static 'plugins/owlcarousel2/dist/assets/owl.theme.default.css' %}">
-<link rel="stylesheet" href="{% static 'plugins/owlcarousel2/dist/assets/owl.transitions.css' %}">
-<link rel="stylesheet" href="{% static 'css/auth.css' %}">
 <link rel="stylesheet" href="{% static 'css/base.css' %}">
-<script src="{% static 'plugins/JQuery/jquery-3.6.3.min.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<style>
+    body {
+        background-image: url("{% static 'img/bg/4.png' %}");
+        background-color: #f6f8ff;
+        background-repeat: no-repeat;
+        background-size: cover;
+        /* light soft background */
+    }
+
+    .auth-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 420px;
+        border: none;
+        border-radius: 16px;
+        box-shadow: -10px 10px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-icon {
+        width: 70px;
+        height: 70px;
+        /* background: #8e44ad; */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px auto;
+        color: #fff;
+        font-size: 28px;
+    }
+
+
+    .forgot-link {
+        font-size: 0.85rem;
+        float: right;
+        color: #6c8aaf;
+        text-decoration: none;
+    }
+
+    .forgot-link:hover {
+        text-decoration: underline;
+    }
+
+    .form-check-label {
+        font-size: 0.9rem;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
-<section class="n-login">
-    <div class="container-fluid px-0">
-        <div class="row">
-            <div id='n-left' class="col-md-6">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="n-icon mx-auto text-center">
-                            <p>
-                                <i class="las la-align-left" style="color:white;font-size:25px"></i>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12 mx-auto text-center">
-                        <div class="brand">
-                            <h2 class="n-brand">LBDA EMPLOYEE SELF SERVICE PORTAL</br>
-                            </h2>
-                            <a href="{% static 'manual/LBDA ESS Manual UPDATED.pdf' %}" class="btn transparent my-2"
-                                id="sign-up-btn" download="Documentation">
-                                Download Manual <i class="las la-arrow-down download-icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="row my-3">
-                    <div class="col-md-12">
-                        <div id="testimonial-slider" class="owl-carousel">
-                            <div class="testimonial">
-                                <div class="pic">
-                                    <img src="{% static 'img/slider/7.jpg' %}" class="img-fluid" alt="">
-                                </div>
-                                <div class="testimonial-content">
-                                    <p class="description">
-                                        Our mandate as a company is to carry out integrated sustainable development
-                                        planning,
-                                        implement development programmes and projects, coordinate development
-                                        activities,
-                                        promote the management and conservation of natural resources, and monitor and
-                                        evaluate
-                                        development programmes and projects.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="testimonial">
-                                <div class="pic">
-                                    <img src="{% static 'img/slider/8.jpg' %}" class="img-fluid" alt="">
-                                </div>
-                                <div class="testimonial-content">
-                                    <p class="description">
-                                        By adhering to our mandate, we strive
-                                        to
-                                        create a more sustainable and equitable future, while ensuring the effective use
-                                        of
-                                        resources and the protection of our natural environment. We are committed to
-                                        making a
-                                        positive impact on society, while continuously improving our efforts to achieve
-                                        our
-                                        goals.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="testimonial">
-                                <div class="pic">
-                                    <img src="{% static 'img/slider/9.jpg' %}" class="img-fluid" alt="">
-                                </div>
-                                <div class="testimonial-content">
-                                    <p class="description">
-                                        We are committed to
-                                        making a
-                                        positive impact on society, while continuously improving our efforts to achieve
-                                        our
-                                        goals.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="testimonial">
-                                <div class="pic">
-                                    <img src="{% static 'img/slider/10.jpg' %}" class="img-fluid" alt="">
-                                </div>
-                                <div class="testimonial-content">
-                                    <p class="description">
-                                        We are committed to
-                                        making a
-                                        positive impact on society, while continuously improving our efforts to achieve
-                                        our
-                                        goals.
-                                    </p>
-                                </div>
-                            </div>
 
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="n-right1" class="col-md-6">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="logo mx-auto text-center">
-                            <img src="{% static 'img/logo/logo.jpeg' %}" class="image" alt="" srcset="">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-text">
-                            <div class="pr-3" style="margin-right: 2rem !important;">
-                                {% include 'alerts.html' %}
-                            </div>
-                            <h3>Sign In</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="l-form">
-                            <div class="login-form">
-                                <form action="{% url 'auth' %}" method="post">
-                                    {% csrf_token %}
-                                    <div class="form-group">
-                                        <label class="form-label">Username</label>
-                                        <input type="text" class="form-control" name="username"
-                                            placeholder="Enter Username" required="required">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Password</label>
-                                        <input type="password" class="form-control" name="password"
-                                            placeholder="Enter Password" required="required">
-                                    </div>
-                                    <div class="form-group">
-                                        <button type="submit" class="button-88 w-100 my-3">Login <i
-                                                class="las la-arrow-right submit-icon"></i></button>
-                                        <a href="#" class="my-3" data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop"><span>Forgot/Reset Password ?</span></a>
+<div class="auth-wrapper">
 
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+    <div class="card auth-card p-4">
+
+        <div class="card-body">
+
+            <!-- Icon -->
+            <div class="auth-icon">
+                <div class="logo mx-auto text-center">
+                    <img src="{% static 'img/logo/logo.png' %}" class="image" alt="" srcset="">
                 </div>
             </div>
-        </div>
-        <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1"
-            aria-labelledby="staticBackdropLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Forgot Password
-                        </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form class="myForm" action="{% url 'ForgotPortalPassword'  %}" method="post" novalidate>
-                            {% csrf_token %}
-                            <div class="mb-2">
-                                <div class="row my-3">
-                                    <div class="col-md-12">
-                                        <label for="" class="form-label">User ID<span
-                                                class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="user_ID">
-                                    </div>
-                                </div>
-                            </div>
-                            <button type="submit" class="button-88 w-100">Submit <i
-                                    class="las la-arrow-right submit-icon"></i></button>
-                        </form>
-                    </div>
-                </div>
+
+            <!-- Heading -->
+            <div class="text-center mb-4">
+                <h5 class="mb-1">Employee Selfservice</h5>
+                <p class="text-muted small">Sign in to continue</p>
             </div>
+
+            <!-- Alerts -->
+            {% include 'alerts.html' %}
+
+            <!-- Form -->
+            <form action="{% url 'auth' %}" method="post">
+                {% csrf_token %}
+
+                <!-- Username -->
+                <div class="mb-3">
+                    <input type="text" class="form-control" name="username" placeholder="Username" required>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-2">
+                    <input type="password" class="form-control" name="password" placeholder="Password" required>
+                </div>
+
+                <!-- Remember + Forgot -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <!-- <input class="form-check-input" type="checkbox" id="rememberMe"> -->
+                        <!-- <label class="form-check-label" for="rememberMe">
+                            Remember Me
+                        </label> -->
+                    </div>
+
+                    <a href="#" class="forgot-link" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <!-- Submit -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-auth text-white">
+                        Login
+                    </button>
+                </div>
+
+            </form>
+
+
         </div>
-</section>
-<script type="text/javascript" src="{% static 'plugins/owlcarousel2/dist/owl.carousel.min.js' %}">
-</script>
-<script>
-    $(document).ready(function () {
-        $("#testimonial-slider").owlCarousel({
-            items: 1,
-            itemsDesktop: [1000, 1],
-            itemsDesktopSmall: [979, 1],
-            itemsTablet: [768, 1],
-            pagination: true,
-            slideSpeed: 5000,
-            singleItem: true,
-            transitionStyle: "backSlide",
-            autoPlay: true
-        });
-    });
-</script>
+        <div class="text-center">
+            New here? <a href="{% static 'manual/LBDA ESS Manual UPDATED.pdf' %}" class="" download="Documentation"
+                target="_blank">download the manual</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Forgot Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form action="{% url 'ForgotPortalPassword' %}" method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">User ID</label>
+                        <input type="text" class="form-control" name="user_ID" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-auth text-white">
+                            Submit
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
